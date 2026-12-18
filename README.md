@@ -68,3 +68,8 @@ document, Claude vous pose quelques questions et propose deux directions.
 - Le format est 1680 × 1050 (16:10).
 - 19 patrons du catalogue ont un contrat de contenu, mais pas encore de mise en page. Claude les construit à la demande, voir `methode/catalogue.md`.
 - L'entreprise, les chiffres et les citations des exemples sont fictifs.
+
+## Licence
+
+[MIT](LICENSE). Vous pouvez utiliser, modifier et redistribuer ce système, y compris dans un cadre
+commercial, en gardant le fichier `LICENSE`. Votre marque et vos présentations restent à vous.
