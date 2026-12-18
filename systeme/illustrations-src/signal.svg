@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 200H130L160 150L195 260L235 70L275 230L300 200H450" stroke="{{encre}}" stroke-width="6"/>
+<circle cx="235" cy="70" r="20" fill="{{accent-2}}"/><circle cx="235" cy="70" r="42" stroke="{{accent-2}}" stroke-width="5"/>
+<g fill="{{accent-doux}}"><rect x="50" y="290" width="30" height="30" rx="6"/><rect x="110" y="290" width="30" height="30" rx="6"/><rect x="170" y="290" width="30" height="30" rx="6"/><rect x="290" y="290" width="30" height="30" rx="6"/><rect x="350" y="290" width="30" height="30" rx="6"/></g><rect x="220" y="280" width="50" height="50" rx="9" fill="{{accent}}"/>
+</svg>

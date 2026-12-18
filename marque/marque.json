@@ -1,0 +1,50 @@
+{
+  "nom": "VOTRE SOCIÉTÉ",
+  "nom_regle": "Le nom s'écrit toujours de la même façon : préciser ici la casse exacte.",
+  "statut": "charte générique, à remplacer (skill « charte »)",
+  "logo": {
+    "principal": "marque/logo/logo.svg",
+    "blanc": "marque/logo/logo-blanc.svg",
+    "largeur": 193,
+    "hauteur": 34,
+    "regle": "Logo en haut à gauche de chaque slide, jamais déformé ni recoloré.",
+    "source": "gabarit générique"
+  },
+  "couleurs": {
+    "encre":       {"hex": "#17212B", "role": "Titres, chiffres, filet de tableau", "source": "gabarit générique"},
+    "corps":       {"hex": "#47505A", "role": "Texte courant", "source": "gabarit générique"},
+    "discret":     {"hex": "#616B76", "role": "Texte secondaire", "source": "gabarit générique"},
+    "pale":        {"hex": "#87919B", "role": "Pied de page, numéro, overline", "source": "gabarit générique"},
+    "fond":        {"hex": "#FFFFFF", "role": "Fond par défaut", "source": "gabarit générique"},
+    "fond-2":      {"hex": "#F5F6F8", "role": "Panneaux, slides de rupture", "source": "gabarit générique"},
+    "filet":       {"hex": "#E1E5EA", "role": "Filets, bordures, barres en retrait", "source": "gabarit générique"},
+    "filet-2":     {"hex": "#C5CCD4", "role": "Filets soutenus, séries secondaires", "source": "gabarit générique"},
+    "accent":      {"hex": "#0F5E8C", "role": "L'accent : un mot par titre, le surtitre, la barre qui compte", "source": "gabarit générique"},
+    "accent-doux": {"hex": "#9DBBD0", "role": "Deuxième série d'un graphique", "source": "gabarit générique"},
+    "accent-2":    {"hex": "#9E6210", "role": "Deuxième catégorie", "source": "gabarit générique"},
+    "accent-3":    {"hex": "#3B7766", "role": "Troisième catégorie", "source": "gabarit générique"},
+    "alerte":      {"hex": "#B93026", "role": "Critique seulement", "source": "gabarit générique"},
+    "attention":   {"hex": "#9E6210", "role": "À surveiller", "source": "gabarit générique"},
+    "ok":          {"hex": "#2C7548", "role": "Conforme, baisse favorable", "source": "gabarit générique"}
+  },
+  "rampe": ["#0B3C5D", "#4C92BC"],
+  "polices": {
+    "texte": {"famille": "Arial", "pile": "Arial, 'Helvetica Neue', Helvetica, sans-serif", "fichiers": [], "source": "gabarit générique"},
+    "mono":  {"famille": "Menlo", "pile": "ui-monospace, 'SF Mono', Menlo, Consolas, monospace", "fichiers": [], "source": "gabarit générique"}
+  },
+  "formes": {"rayon": 14, "rayon_s": 8, "graisse_titre": 700, "graisse_chiffre": 700, "filet_degrade": true},
+  "images": {
+    "style": "Illustrations au trait, géométriques, fond transparent, deux couleurs de la charte.",
+    "prompt_serie": "",
+    "interdits": ["photo d'ambiance", "mur de logos", "texte dans l'image"]
+  },
+  "voix": {
+    "langue": "fr",
+    "registre": "Simple et factuel. Phrases courtes, vocabulaire du métier.",
+    "titres": "message",
+    "a_eviter": ["superlatifs", "expressions anglaises quand un terme français existe", "tiret cadratin"]
+  },
+  "sources": [],
+  "valide_par": "",
+  "valide_le": ""
+}

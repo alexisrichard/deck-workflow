@@ -1,0 +1,31 @@
+/* Produit par outils/construire_charte.py depuis marque/marque.json. Ne pas modifier à la main. */
+:root{
+  --encre:#17212B;  /* Titres, chiffres, filet de tableau */
+  --corps:#47505A;  /* Texte courant */
+  --discret:#616B76;  /* Texte secondaire */
+  --pale:#87919B;  /* Pied de page, numéro, overline */
+  --fond:#FFFFFF;  /* Fond par défaut */
+  --fond-2:#F5F6F8;  /* Panneaux, slides de rupture */
+  --filet:#E1E5EA;  /* Filets, bordures, barres en retrait */
+  --filet-2:#C5CCD4;  /* Filets soutenus, séries secondaires */
+  --accent:#0F5E8C;  /* L'accent : un mot par titre, le surtitre, la barre qui compte */
+  --accent-doux:#9DBBD0;  /* Deuxième série d'un graphique */
+  --accent-2:#9E6210;  /* Deuxième catégorie */
+  --accent-3:#3B7766;  /* Troisième catégorie */
+  --alerte:#B93026;  /* Critique seulement */
+  --attention:#9E6210;  /* À surveiller */
+  --ok:#2C7548;  /* Conforme, baisse favorable */
+  --r1:#0B3C5D; --r2:#164A6D; --r3:#21597D; --r4:#2C678C; --r5:#36759C; --r6:#4184AC; --r7:#4C92BC;
+  --accent-t:#0F5E8C; --accent-2-t:#9E6210; --accent-3-t:#3B7766;  /* texte, traits et icônes */
+  --sur-accent:#FFFFFF; --sur-accent-doux:#17212B; --sur-accent-2:#FFFFFF; --sur-accent-3:#FFFFFF; --sur-alerte:#FFFFFF; --sur-attention:#FFFFFF; --sur-ok:#FFFFFF;  /* texte posé sur chaque couleur */
+  --degrade:linear-gradient(90deg,#0B3C5D 0%,#164A6D 17%,#21597D 33%,#2C678C 50%,#36759C 67%,#4184AC 83%,#4C92BC 100%);
+  --degrade-v:linear-gradient(180deg,#0B3C5D 0%,#164A6D 17%,#21597D 33%,#2C678C 50%,#36759C 67%,#4184AC 83%,#4C92BC 100%);
+  --sans:Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --mono:ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --rayon:14px;
+  --rayon-s:8px;
+  --gras-titre:700;
+  --gras-chiffre:700;
+  --logo:url('assets/logo.svg');
+  --logo-l:193px; --logo-h:34px;
+}

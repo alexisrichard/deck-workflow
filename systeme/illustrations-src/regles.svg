@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="{{encre}}" stroke-width="5"><path d="M30 90H450M30 180H220M30 270H450"/></g>
+<g stroke="{{accent}}" stroke-width="8" fill="{{fond}}"><rect x="150" y="50" width="34" height="80" rx="10"/><rect x="220" y="140" width="34" height="80" rx="10"/><rect x="290" y="230" width="34" height="80" rx="10"/></g>
+<g fill="{{accent}}"><circle cx="60" cy="90" r="13"/><circle cx="400" cy="90" r="13"/><circle cx="60" cy="270" r="13"/><circle cx="400" cy="270" r="13"/></g>
+<circle cx="110" cy="180" r="13" fill="{{accent-2}}"/><path d="M290 180H450" stroke="{{filet}}" stroke-width="5" stroke-dasharray="4 16"/>
+</svg>

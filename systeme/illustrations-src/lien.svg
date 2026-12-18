@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 260C120 60 360 60 410 260" stroke="{{accent}}" stroke-width="9"/><path d="M70 260C150 150 330 150 410 260" stroke="{{accent-doux}}" stroke-width="9"/>
+<g stroke="{{encre}}" stroke-width="5"><path d="M150 152V214M240 110V178M330 152V214"/></g>
+<rect x="30" y="260" width="80" height="60" rx="10" fill="{{encre}}"/><rect x="370" y="260" width="80" height="60" rx="10" fill="{{encre}}"/><circle cx="240" cy="110" r="15" fill="{{accent-2}}"/>
+</svg>

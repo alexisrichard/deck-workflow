@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Patrons de slides</title>
+<link rel="stylesheet" href="cadre.css">
+<link rel="stylesheet" href="slides.css">
+<style>
+/* Présentation de la bibliothèque, absente des slides. Le dessin des slides est dans slides.css. */
+body{background:#EEF0F6;font-family:var(--sans);color:var(--encre);padding-bottom:120px}
+.doc{max-width:1280px;margin:0 auto;padding:64px 32px 0}
+.doc h1{font-size:40px;font-weight:700;letter-spacing:-0.025em}
+.doc h1 em{font-style:normal;color:var(--accent)}
+.doc .sub{font-size:17px;line-height:1.65;color:var(--corps);max-width:840px;margin-top:16px}
+.doc code{font-family:var(--mono);font-size:14px}
+.rulebox{margin-top:36px;border:1px solid var(--filet);background:#fff;border-radius:12px;padding:28px 32px}
+.rulebox h3{font-size:13px;font-family:var(--mono);letter-spacing:0.18em;color:var(--discret);text-transform:uppercase;margin-bottom:14px}
+.rulebox li{font-size:15.5px;line-height:1.7;color:var(--corps);margin-left:18px}
+.rulebox b{color:var(--encre);font-weight:600}
+.tpl{max-width:1280px;margin:64px auto 0;padding:0 32px}
+.meta{border-left:3px solid var(--accent);padding-left:22px;margin-bottom:18px}
+.meta .id{font-family:var(--mono);font-size:12.5px;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase}
+.meta h2{font-size:26px;font-weight:700;letter-spacing:-0.02em;margin:5px 0 12px}
+.meta dl{display:grid;grid-template-columns:118px 1fr;gap:7px 16px;font-size:14.5px;line-height:1.6}
+.meta dt{font-family:var(--mono);font-size:11.5px;letter-spacing:0.14em;color:var(--discret);text-transform:uppercase;padding-top:3px}
+.meta dd{color:var(--corps)}
+.meta dd b{color:var(--encre);font-weight:600}
+</style>
+</head>
+<body>
+<div class="doc">
+  <h1>Patrons <em>de slides</em></h1>
+  <p class="sub">42 modèles, en clair, au format 1680×1050, construits sur la feuille partagée <code>slides.css</code>.
+  Chacun porte son <b>intention</b>, ce pour quoi il n'est <b>pas</b> fait, son <b>contrat de contenu</b> et son
+  <b>budget de densité</b>. Un deck lie <code>cadre.css</code>, <code>slides.css</code> et <code>slides.js</code>,
+  copie un bloc <code>&lt;div class="frame"&gt;</code> et le remplit. <b>Ne jamais inventer un patron</b> : si aucun ne
+  convient, le dire et en proposer un. Les couleurs, les polices et le logo viennent de <code>marque/marque.json</code>.
+  Tous les contenus d'exemple sont fictifs.</p>
+  <div class="rulebox">
+    <h3>Les quatre règles qui priment</h3>
+    <ul>
+      <li><b>Quatre niveaux de texte maximum</b>, cartes comprises. Eyebrow, titre d'action, preuve, annotation. L'eyebrow compte pour un niveau. Le pied ne compte pas, le rail non plus.</li>
+      <li><b>Le titre porte la conclusion.</b> Si la conclusion est en bas de slide, elle est au mauvais endroit.</li>
+      <li><b>L'eyebrow porte le sujet, le titre tient seul.</b> Sur toute slide de contenu, un eyebrow accent lisible (<code>.head &gt; .kicker.eyebrow</code>) nomme le sujet juste au-dessus du titre, et le titre reste à 216. Le titre nomme lui-même son sujet : lu seul, il dit de quoi parle la slide. Une réserve rejoint l'eyebrow après un « · », jamais comme étiquette de plus. L'overline grise en coin ne reste que sur la couverture.</li>
+      <li><b>La preuve occupe sa zone.</b> Elle commence 64 px sous la tête et descend jusqu'à 928, ou y ancre un élément en bas : rail, cible, ligne de chiffres. Aucun style en ligne, sauf une donnée.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">STR-01 · structure</span><h2>Couverture</h2>
+    <dl>
+      <dt>Intention</dt><dd>Montrer ce qu'est le document, sur quoi il repose et pour qui. L'objet de marque porte l'identité.</dd>
+      <dt>Pas pour</dt><dd>Annoncer une partie (STR-04) ; porter la thèse argumentée (STR-02).</dd>
+      <dt>Contrat</dt><dd>Titre de <b>8 mots maximum</b>, un seul mot en accent. Rail de <b>4 à 6 lignes</b>, uniquement des chiffres de provenance. <b>Une mention de diffusion.</b> Pas de sous-titre si le rail dit déjà d'où vient le document.</dd>
+      <dt>Densité</dt><dd><b>3 niveaux</b> : mention, titre, rail.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="ovl">/NOM DE L'ÉVÉNEMENT · 2026</div>
+    <div class="cover-text">
+      <div class="kicker accent">USAGE INTERNE · NE PAS DIFFUSER</div>
+      <div class="title display">Ce que les clients attendent du service <em>après-vente</em>.</div>
+      <div class="rail">SOURCE .......... ENQUÊTE ANNUELLE
+CLIENTS ......... <b>460</b>
+RÉPONSES ........ <b>842</b>
+COMMENTAIRES .... <b>1 080</b>
+CITANT LE DÉLAI . <b>305</b>
+MÉTHODE ......... CLASSÉS UN PAR UN</div>
+    </div>
+    <div class="hero"></div>
+    <div class="rule base"></div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum">PRÉNOM NOM · JJ MM AAAA</div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">ARG-01 · argument</span><h2>Énoncé et chiffre héros</h2>
+    <dl>
+      <dt>Intention</dt><dd>Une idée, un chiffre qui la prouve. Le patron le plus utilisé, et celui qui résiste le mieux au bavardage. Le chiffre et sa décomposition forment un seul groupe à droite, aligné sur le titre ; les verbatims portent la voix du client à gauche.</dd>
+      <dt>Pas pour</dt><dd>Deux chiffres ou plus (ARG-02) ; un chiffre sans idée.</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>, en accent. <b>Titre</b> : une affirmation qui nomme son sujet. Titre de <b>6 mots maximum</b>. Accroche d'<b>une phrase</b>. <b>Un ou deux verbatims</b> de 15 mots maximum, qui disent autre chose que l'accroche. Un chiffre, sa légende de <b>8 mots maximum</b>, et sa décomposition en <b>4 barres au plus</b>, proportionnelles au chiffre. <b>Zéro corps</b> : il répèterait l'accroche.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> à gauche (eyebrow, titre, accroche, verbatims), <b>2</b> à droite (chiffre, barres).</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head narrow">
+        <div class="kicker eyebrow">Les attentes · 1 sur 3</div>
+        <div class="title h1">Le délai <em>de réponse</em>.</div>
+        <div class="lede">Une réponse rapide compte plus qu'une réponse complète.</div>
+      </div>
+      <div class="zone stack">
+        <div class="quote lg">« savoir dans la journée qui s'occupe de mon dossier »<cite>Client A · responsable des achats</cite></div>
+        <div class="quote lg">« un numéro direct quand la machine est à l'arrêt »<cite>Client B · chef d'atelier</cite></div>
+      </div>
+    </div>
+    <div class="aside">
+      <div class="stat xl">212</div>
+      <div class="stat-l">clients citent cette attente.</div>
+      <div class="bars mini">
+        <div>Accusé de réception</div><div class="bar" style="--w:.46"><div class="fill"></div><span class="v">97</span></div>
+        <div>Interlocuteur unique</div><div class="bar" style="--w:.40"><div class="fill"></div><span class="v">84</span></div>
+        <div>Urgences le week-end</div><div class="bar" style="--w:.21"><div class="fill"></div><span class="v">45</span></div>
+        <div>Suivi en ligne</div><div class="bar" style="--w:.11"><div class="fill"></div><span class="v">23</span></div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">ARG-01 · variante définition</span><h2>Définition illustrée</h2>
+    <dl>
+      <dt>Intention</dt><dd>Poser un terme en formation ou en acculturation. <b>L'illustration de série du terme prend la place du chiffre</b>, dans sa carte douce, à droite.</dd>
+      <dt>Pas pour</dt><dd>Une idée sans chiffre dans une propale ou un comité : elle va en ARG-04 ou disparaît. Jamais un chiffre et une image ensemble.</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le module, <b>2 à 5 mots</b>. <b>Titre</b> : le terme. <b>Accroche</b> : la définition, <b>une phrase</b>. <b>Corps</b> : un exemple, <b>une ou deux phrases</b>. <b>Une illustration obligatoire</b> (<code>img.illo-card</code> dans <code>.aside</code>), celle du concept dans la bibliothèque.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> à gauche (eyebrow, titre, accroche, corps), <b>1</b> à droite (illustration).</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head narrow">
+        <div class="kicker eyebrow">Formation · Les bases du service client</div>
+        <div class="title h1">Le <em>premier contact</em>.</div>
+        <div class="lede">L'échange au cours duquel la demande est comprise, classée et confiée à la bonne personne.</div>
+      </div>
+      <div class="zone stack">
+        <p class="body">Exemple : un client signale une panne par téléphone. Le conseiller note la machine, l'urgence et l'adresse, puis réserve un créneau de visite.</p>
+      </div>
+    </div>
+    <div class="aside">
+      <img class="illo-card" src="assets/illustrations/signal.svg" alt="">
+    </div>
+    <div class="foot">EXEMPLE · FORMATION</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">ARG-03 · argument</span><h2>Trois cartes</h2>
+    <dl>
+      <dt>Intention</dt><dd>Comparer trois termes d'une même famille, chacun chiffré. La carte flotte, l'icône au trait la nomme, le soulignement dégradé la signe. Le titre de carte, son rang et sa couleur portent l'ordre : pas d'étiquette.</dd>
+      <dt>Pas pour</dt><dd>Quatre termes ou plus (CMP-01) ; trois volets sans chiffre (ARG-04).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>, en accent. <b>Titre</b> : une affirmation qui nomme son sujet. <b>Trois cartes, jamais quatre.</b> Par carte : titre de <b>5 mots maximum</b>, un chiffre, et <b>une seule</b> zone de preuve, rail ou citation. Pas les deux.</dd>
+      <dt>Densité</dt><dd><b>3 niveaux dans la carte</b>, 2 sur la slide (eyebrow, titre).</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Les attentes des clients</div>
+        <div class="title">Trois attentes derrière le mot <em>service</em>.</div>
+      </div>
+      <div class="zone cols-3">
+        <div class="card float">
+          <svg class="ico c-accent-2" viewBox="0 0 44 44"><path d="M22 4l15 6v11c0 9-6 16-15 20C13 37 7 30 7 21V10z"/><path d="M16 22l4 4 8-9"/></svg>
+          <h4>Le délai de réponse</h4>
+          <div class="sbar"></div>
+          <div class="statrow"><span class="stat m">212</span><span class="stat-l">clients</span></div>
+          <div class="rail">ACCUSÉ RÉCEPTION <b>97</b>
+INTERLOCUTEUR ... <b>84</b>
+URGENCES ........ <b>45</b>
+SUIVI EN LIGNE .. <b>23</b></div>
+        </div>
+        <div class="card float">
+          <svg class="ico c-accent" viewBox="0 0 44 44"><circle cx="22" cy="22" r="6"/><path d="M22 4v6M22 34v6M4 22h6M34 22h6"/><path d="M9.3 9.3l4.2 4.2M30.5 30.5l4.2 4.2M34.7 9.3l-4.2 4.2M13.5 30.5l-4.2 4.2"/></svg>
+          <h4>La qualité de la visite</h4>
+          <div class="sbar"></div>
+          <div class="statrow"><span class="stat m">139</span><span class="stat-l">clients</span></div>
+          <div class="rail">PIÈCES EN STOCK . <b>62</b>
+PONCTUALITÉ ..... <b>51</b>
+COMPTE RENDU .... <b>24</b>
+PROPRETÉ ........ <b>18</b></div>
+        </div>
+        <div class="card float">
+          <svg class="ico c-accent-3" viewBox="0 0 44 44"><path d="M22 5l15 8.5v17L22 39 7 30.5v-17z"/><path d="M22 22l15-8.5M22 22v17M22 22L7 13.5"/></svg>
+          <h4>Le prix annoncé</h4>
+          <div class="sbar"></div>
+          <div class="statrow"><span class="stat m">88</span><span class="stat-l">clients</span></div>
+          <div class="rail">DEVIS CLAIR ..... <b>37</b>
+DÉPLACEMENT ..... <b>30</b>
+GARANTIE ........ <b>12</b>
+FACTURE ......... <b>8</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">ARG-04 · argument</span><h2>Trois colonnes</h2>
+    <dl>
+      <dt>Intention</dt><dd>Trois volets d'une même réponse, sans chiffre. <b>Une illustration obligatoire par colonne</b>, dans sa carte douce. Les colonnes finissent où leur contenu finit.</dd>
+      <dt>Pas pour</dt><dd>Des étapes ordonnées (SYS-01) ; des termes chiffrés (ARG-03).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>, en accent. <b>Titre</b> : une affirmation qui nomme son sujet, <b>sur une ligne</b> si possible. Par colonne : <b>une illustration obligatoire</b> (<code>img.illo</code>, une image de la même série, tirée de <code>assets/illustrations/</code> ou créée avec le prompt de série, voir <code>methode/illustrations.md</code>, qui montre le concept de la colonne, sans texte), puis un titre de <b>6 mots maximum</b> sur une ligne, un corps de <b>1 à 2 lignes</b>, <b>1 ou 2 sous-éléments</b> d'une ligne. Pas de ligne de cible : l'illustration prend sa place. Un filet dégradé en haut de colonne.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux par colonne</b>, 2 sur la slide (eyebrow, titre).</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">La réponse proposée</div>
+        <div class="title">Une réponse du service <em>pour chaque attente</em>.</div>
+      </div>
+      <div class="zone cols-3 top">
+        <div class="col">
+          <img class="illo" src="assets/illustrations/regles.svg" alt="">
+          <div class="rule"></div>
+          <h4>Répondre le jour même</h4>
+          <p class="body">Un accueil unique, joignable par téléphone et en ligne.</p>
+          <div class="items"><div>Accusé de réception automatique</div><div>Interlocuteur nommé sous 4 heures</div></div>
+        </div>
+        <div class="col">
+          <img class="illo" src="assets/illustrations/lien.svg" alt="">
+          <div class="rule"></div>
+          <h4>Réussir la première visite</h4>
+          <p class="body">Le bon technicien, avec les bonnes pièces.</p>
+          <div class="items"><div>Diagnostic à distance avant le départ</div><div>Stock de pièces par agence</div></div>
+        </div>
+        <div class="col">
+          <img class="illo" src="assets/illustrations/accueil.svg" alt="">
+          <div class="rule"></div>
+          <h4>Annoncer le prix</h4>
+          <p class="body">Un devis envoyé avant chaque intervention payante.</p>
+          <div class="items"><div>Tarif de déplacement affiché</div><div>Garantie vérifiée à l'appel</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">CMP-01 · comparaison</span><h2>Tableau de lignes</h2>
+    <dl>
+      <dt>Intention</dt><dd>Comparer des éléments de même nature sur deux ou trois angles. Comptes, options, fournisseurs. Les pastilles de catégorie et de prestation remplacent les adjectifs.</dd>
+      <dt>Pas pour</dt><dd>Des chiffres (DON-05) ; un choix recommandé (CMP-03) ; un plan d'actions (LIV-05).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>, en accent. <b>Titre</b> : une affirmation qui nomme son sujet. <b>5 lignes maximum, 3 colonnes maximum.</b> Une cellule tient en <b>une phrase</b>, ou en pastilles seules. Aucune ligne de conclusion en bas : elle appartient au titre. Un périmètre rejoint l'eyebrow après un « · ».</dd>
+      <dt>Densité</dt><dd><b>3 niveaux</b> : eyebrow, titre, tableau. Un tableau est une seule zone de preuve, quel que soit son nombre de lignes.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Les clients · Suivis en direct</div>
+        <div class="title">Ce que cinq clients attendent, et <em>par où commencer</em>.</div>
+      </div>
+      <div class="zone">
+        <table class="tbl">
+          <tr><th class="w3">Client</th><th>Le besoin · attente</th><th>L'action · équipe</th></tr>
+          <tr>
+            <td>Client A<span class="sub">4 sites · Nord</span></td>
+            <td><p><span class="num accent-2">1</span>Le client souhaite « <b>un interlocuteur unique</b>, joignable le matin ».</p></td>
+            <td><p><span class="tag">ACCUEIL</span>Nommer un conseiller pour les quatre sites.</p></td>
+          </tr>
+          <tr>
+            <td>Client B<span class="sub">17 sites · France et Belgique</span></td>
+            <td><p><span class="num accent">2</span>Trois sites demandent « <b>des visites préparées</b> ».</p></td>
+            <td><span class="tag">TERRAIN</span><span class="tag">STOCK</span></td>
+          </tr>
+          <tr>
+            <td>Client C<span class="sub">1 site · client depuis un an</span></td>
+            <td><p><span class="num mute">AUCUNE</span>Aucune demande nouvelle depuis la dernière visite.</p></td>
+            <td><p><span class="tag">TERRAIN</span>Faire le point à la visite annuelle.</p></td>
+          </tr>
+          <tr>
+            <td>Client D<span class="sub">6 sites · Est</span></td>
+            <td><p><span class="num accent-3">3</span>L'acheteur veut « <b>connaître le prix avant la visite</b> ».</p></td>
+            <td><p><span class="tag">DEVIS</span>Proposer un tarif annuel par site.</p></td>
+          </tr>
+          <tr>
+            <td>Client E<span class="sub">22 sites · deux contrats</span></td>
+            <td><p><span class="num accent-3">3</span>Le siège attend « <b>des factures regroupées</b> ».</p></td>
+            <td><p><span class="tag">ACCUEIL</span><span class="tag">DEVIS</span>Réunir les deux contrats au renouvellement.</p></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">ARG-05 · argument</span><h2>Citation pleine page</h2>
+    <dl>
+      <dt>Intention</dt><dd>Laisser une voix extérieure porter la page, parce qu'elle dit mieux que nous ce que nous démontrons.</dd>
+      <dt>Pas pour</dt><dd>Décorer une slide de contenu (liste noire N13) ; répéter une accroche (T3).</dd>
+      <dt>Contrat</dt><dd>Une citation de <b>25 mots maximum</b>, <b>verbatim vérifié</b> contre la source. Attribution en mono. <b>Aucun commentaire</b> : si la citation a besoin d'être expliquée, ce n'est pas la bonne. Ni overline ni eyebrow : la page n'a pas de titre, l'attribution nomme la voix.</dd>
+      <dt>Densité</dt><dd><b>2 niveaux.</b> Le patron le plus sobre de la bibliothèque, sur fond blanc cassé pour rompre une série dense.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide alt">
+    <div class="logo"></div>
+    <div class="quote-page">
+      <div class="q">«&nbsp;Le technicien connaissait déjà la panne en arrivant. La machine a redémarré <em>en une heure</em>.&nbsp;»</div>
+      <div class="rule"></div>
+      <div class="kicker">CLIENT B · CHEF D'ATELIER</div>
+    </div>
+    <div class="foot">EXEMPLE · CITATION FICTIVE</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">STR-04 · structure</span><h2>Intercalaire</h2>
+    <dl>
+      <dt>Intention</dt><dd>Marquer un changement de sujet dans un deck de six slides ou plus. La carte pleine porte le numéro, le fond reste clair. Cette forme est réservée à la <b>page de garde d'annexe</b>. L'intercalaire de référence est illustré (ci-dessous).</dd>
+      <dt>Pas pour</dt><dd>Porter du contenu ; un deck court.</dd>
+      <dt>Contrat</dt><dd>Un numéro et un titre de <b>4 mots maximum</b>. Rien d'autre : pas d'overline, pas de phrase d'annonce, jamais de puces, jamais de sommaire.</dd>
+      <dt>Densité</dt><dd><b>2 niveaux.</b> Un intercalaire qui porte une phrase n'est plus un intercalaire.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="divider-text">
+      <div class="title">Les données <em>détaillées</em></div>
+    </div>
+    <div class="carte-pleine"><div class="n">A</div></div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum light" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">STR-04 · variante illustrée, de référence</span><h2>Intercalaire illustré</h2>
+    <dl>
+      <dt>Intention</dt><dd>Même rôle que l'intercalaire. <b>L'illustration de série du concept de la partie</b> lui donne une identité, libre sur le blanc, à droite. Le numéro passe en accent au-dessus du titre.</dd>
+      <dt>Pas pour</dt><dd>Porter du contenu. Une image qui ne dit pas le sujet de la partie.</dd>
+      <dt>Contrat</dt><dd>Un numéro, un titre de <b>4 mots maximum</b>, <b>une illustration obligatoire</b> (<code>img.divider-illo</code>, une image de la série). <b>Tous les intercalaires du deck sont illustrés.</b> Une illustration par partie, jamais reprise ailleurs dans le deck. La carte pleine ne sert qu'à la page de garde d'annexe.</dd>
+      <dt>Densité</dt><dd><b>3 niveaux</b> : numéro, titre, illustration.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="divider-text">
+      <div class="n">02</div>
+      <div class="title">Ce que nous <em>avons trouvé</em></div>
+    </div>
+    <img class="divider-illo" src="assets/illustrations/constat.svg" alt="">
+    <div class="foot">EXEMPLE · RESTITUTION</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">STR-05 · structure</span><h2>Clôture et demande</h2>
+    <dl>
+      <dt>Intention</dt><dd>Fermer sur ce que l'on attend du lecteur. Un deck sans demande explicite ne produit rien. La demande est le héros de la slide ; la thèse la coiffe, trois tuiles compactes la suivent.</dd>
+      <dt>Pas pour</dt><dd>Remercier (liste noire N2) ; résumer (STR-02).</dd>
+      <dt>Contrat</dt><dd>La thèse en <b>une ligne</b>, la demande en <b>une phrase</b> qui s'énonce sans préambule, et <b>3 prochaines étapes au plus</b>, chacune avec <b>un propriétaire et une date</b> sur la ligne du numéro (valeurs d'exemple). Ni eyebrow ni overline : la clôture n'appartient à aucune partie, et la thèse nomme elle-même son sujet.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : thèse, demande, ligne numéro-propriétaire-date, étape. Pas de remerciements, pas de logo géant, pas de « des questions ? ».</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="title h3">Les attentes des clients sont mesurées. Le budget de l'accueil unique reste à fixer.</div>
+        <p class="ask big">Valider le <em>budget</em> de l'accueil unique avant le 30 juin.</p>
+      </div>
+      <div class="zone cols-3 top">
+        <div class="card float step"><div class="n">01<span class="kicker">PERSONNE A · 5 JUIN</span></div><p>Chiffrer l'accueil unique pour les douze agences</p></div>
+        <div class="card float step"><div class="n">02<span class="kicker">PERSONNE C · 14 JUIN</span></div><p>Choisir les deux agences pilotes</p></div>
+        <div class="card float step"><div class="n">03<span class="kicker">PERSONNE B · 26 JUIN</span></div><p>Présenter le planning du pilote au comité</p></div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">STR-03 · structure</span><h2>Sommaire</h2>
+    <dl>
+      <dt>Intention</dt><dd>Montrer l'ordre de l'argument dans un deck de 15 slides ou plus. Les numéros suivent la rampe, et les lignes se répartissent sur la zone.</dd>
+      <dt>Pas pour</dt><dd>Un deck de moins de 15 slides ; lister des sujets (liste noire N1).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet du deck, <b>2 à 5 mots</b>, en accent. <b>Titre</b> = <b>la thèse du deck</b>, une affirmation qui nomme son sujet, jamais « Sommaire ». <b>3 à 5 entrées.</b> Chaque entrée = le titre d'action de la partie, <b>10 mots maximum</b>. <b>Aucun numéro de page</b>, aucune sous-entrée, aucune autre étiquette.</dd>
+      <dt>Densité</dt><dd><b>3 niveaux</b> : eyebrow, titre, entrées.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Service après-vente 2026</div>
+        <div class="title">Les attentes des clients sont mesurées, <em>le budget</em> reste à fixer.</div>
+      </div>
+      <div class="zone">
+        <div class="toc">
+          <div class="toc-row"><div class="n r1">01</div><div class="t">Trois attentes se cachent derrière le mot service</div></div>
+          <div class="toc-row"><div class="n r3">02</div><div class="t">Le délai de réponse domine, avec 212 clients</div></div>
+          <div class="toc-row"><div class="n r5">03</div><div class="t">Cinq clients peuvent tester la nouvelle organisation</div></div>
+          <div class="toc-row"><div class="n r7">04</div><div class="t">L'accueil unique se déploie en douze semaines</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">DON-01 · données</span><h2>Barres de comparaison</h2>
+    <dl>
+      <dt>Intention</dt><dd>Montrer un classement entre catégories. La barre dont parle le titre est en accent, les autres en gris. Les lignes se répartissent sur toute la zone.</dd>
+      <dt>Pas pour</dt><dd>Une évolution dans le temps (DON-02) ; une part d'un tout (DON-04) ; un écart actuel / cible (LIV-04).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>, en accent. <b>Titre</b> : une affirmation qui nomme son sujet. Barres horizontales <b>triées par valeur décroissante</b>. <b>10 barres maximum, 7 en présentation orale.</b> Une série. <b>Une barre en accent</b>, celle du titre, les autres en gris. Valeur au bout de chaque barre, sans quadrillage. Titre de <b>12 mots maximum</b>. Une annotation au plus, 12 mots maximum. Variante <code>bars degrade</code> : barres découpées dans le dégradé, pour une série où aucune barre ne porte le message.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : eyebrow, titre, graphique, annotation.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">L'entreprise · Effectifs par région</div>
+        <div class="title">L'Ouest, <em>première</em> région de l'entreprise, avec 310 personnes.</div>
+      </div>
+      <div class="zone">
+        <div class="bars">
+          <span class="pill accent-3">France</span>
+          <div>Ouest</div><div class="bar hi" style="--w:.91"><div class="fill"></div><span class="v">310</span></div>
+          <div>Nord</div><div class="bar" style="--w:.71"><div class="fill"></div><span class="v">240</span></div>
+          <div>Est</div><div class="bar" style="--w:.53"><div class="fill"></div><span class="v">180</span></div>
+          <div>Centre</div><div class="bar" style="--w:.35"><div class="fill"></div><span class="v">120</span></div>
+          <div>Sud</div><div class="bar" style="--w:.21"><div class="fill"></div><span class="v">70</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">DON-01 · données · variante appariée</span><h2>Barres appariées</h2>
+    <dl>
+      <dt>Intention</dt><dd>Comparer deux mesures de même unité dans chaque entité, quand l'écart entre les deux porte le message. Les deux séries partagent une seule échelle.</dd>
+      <dt>Pas pour</dt><dd>Une seule série (DON-01) ; une part d'un tout (DON-04) ; plus de deux séries ou plus de six entités (DON-05).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : les entités et l'unité. <b>Titre</b> de <b>12 mots maximum</b>, qui nomme l'entité et les deux valeurs. <b>2 séries</b> de même unité, <b>6 entités</b> au plus, triées par la série du titre. Une seule échelle : <code>--w</code> = valeur / plus grande valeur du graphique, de 0 à 1. <b>Série du titre en accent</b> (<code>.bar.hi</code>), l'autre en gris. Valeur au bout de chaque barre, <b>7 caractères</b> au plus, sans quadrillage. Nom d'entité de <b>10 caractères</b> au plus. Légende sur une ligne (<code>.pr-key</code>). <b>Une annotation</b> au plus (<code>.pr-note</code>), 12 mots maximum.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : eyebrow, titre, graphique, annotation.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Agences · Jours par an</div>
+        <div class="title">L'agence A sous-traite <em>3&nbsp;600 jours</em> et compte 1&nbsp;500 jours sans intervention.</div>
+      </div>
+      <div class="zone">
+        <div class="pairs">
+          <div class="pr-main">
+            <div class="pr-key"><span>Interventions sous-traitées, en jours</span><span class="s2">Techniciens sans intervention, en jours</span></div>
+            <div class="pr-g"><div class="pr-l">A</div><div class="pr-b">
+              <div class="bar hi" style="--w:1"><div class="fill"></div><span class="v">3&nbsp;600</span></div>
+              <div class="bar" style="--w:.417"><div class="fill"></div><span class="v">1&nbsp;500</span></div></div></div>
+            <div class="pr-g"><div class="pr-l">D</div><div class="pr-b">
+              <div class="bar hi" style="--w:.15"><div class="fill"></div><span class="v">540</span></div>
+              <div class="bar" style="--w:.228"><div class="fill"></div><span class="v">820</span></div></div></div>
+            <div class="pr-g"><div class="pr-l">B</div><div class="pr-b">
+              <div class="bar hi" style="--w:.128"><div class="fill"></div><span class="v">460</span></div>
+              <div class="bar" style="--w:.35"><div class="fill"></div><span class="v">1&nbsp;260</span></div></div></div>
+            <div class="pr-g"><div class="pr-l">C</div><div class="pr-b">
+              <div class="bar hi" style="--w:.069"><div class="fill"></div><span class="v">250</span></div>
+              <div class="bar" style="--w:.267"><div class="fill"></div><span class="v">960</span></div></div></div>
+          </div>
+          <div class="pr-note">À mesurer : les interventions sous-traitées qu'un technicien disponible peut prendre.</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">TPS-03 · temps</span><h2>Frise chronologique</h2>
+    <dl>
+      <dt>Intention</dt><dd>Montrer des événements datés et ce que leur enchaînement révèle. Une ligne dégradée continue, un point par événement, l'année dans la couleur de son rang. Un second registre, la ligne de chiffres, est ancré en bas de zone.</dd>
+      <dt>Pas pour</dt><dd>Un plan à venir (TPS-01) ; un positionnement sans date.</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>, en accent. <b>Titre</b> : une affirmation qui nomme son sujet. <b>4 à 8 événements</b> sur un seul axe, chacun daté. Par événement : date, puis <b>12 mots maximum</b>, deux lignes au plus. L'événement clé en encre gras (<code>tl hi</code>). Espacement régulier, sauf si l'intervalle compte. Titre de <b>12 mots maximum</b>. En bas : <b>3 chiffres au plus</b>, même source que la frise.</dd>
+      <dt>Densité</dt><dd><b>3 niveaux sur la slide</b> (eyebrow, titre, ligne de chiffres), <b>2 dans la frise</b> (date, libellé).</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">L'entreprise · Son histoire</div>
+        <div class="title">L'entreprise a grandi par <em>ouvertures d'agences</em> depuis 1974.</div>
+      </div>
+      <div class="zone stack">
+        <div class="timeline n5">
+          <div class="tl r1"><div class="y">1974</div><div class="d">Ouverture de l'atelier d'origine, réparation de machines agricoles</div></div>
+          <div class="tl r2"><div class="y">1992</div><div class="d">Premier contrat d'entretien annuel avec un client industriel</div></div>
+          <div class="tl r4"><div class="y">2008</div><div class="d">Ouverture de la cinquième agence, dans l'Ouest</div></div>
+          <div class="tl r6 hi"><div class="y">2016</div><div class="d">Doublement du réseau, de cinq à dix agences</div></div>
+          <div class="tl r7"><div class="y">2022</div><div class="d">Ouverture d'une agence dans le Sud et d'une en Belgique</div></div>
+        </div>
+        <div class="stat-row anchor">
+          <div><div class="stat m">12</div><div class="stat-l">agences, dont une en Belgique</div></div>
+          <div><div class="stat m">920</div><div class="stat-l">personnes, dont 540 techniciens</div></div>
+          <div><div class="stat m">74 M€</div><div class="stat-l">chiffre d'affaires annuel</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">ARG-05 · variante portrait</span><h2>Citation de dirigeant</h2>
+    <dl>
+      <dt>Intention</dt><dd>Donner la page à une voix de la maison. Portrait noir et blanc détouré, ancré au bord bas de la slide, le regard vers le texte. Sans photo, le gabarit reste un cadre filet étiqueté ; le pied contourne le portrait.</dd>
+      <dt>Pas pour</dt><dd>Un portrait-citation en marge d'une slide de contenu (liste noire N13) : il a sa propre page ou il n'existe pas.</dd>
+      <dt>Contrat</dt><dd><b>25 mots maximum</b>, verbatim vérifié, dans la langue de la source. Nom en accent, fonction en dessous. Aucun commentaire. Ni overline ni eyebrow : la page n'a pas de titre, l'attribution nomme la voix.</dd>
+      <dt>Densité</dt><dd><b>2 niveaux</b> : citation, attribution.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="portrait"></div>
+    <div class="quote-exec">
+      <div class="q">« Une panne réparée vite vaut mieux qu'une promesse de réparation parfaite. »</div>
+      <div class="q-who">Prénom NOM</div>
+      <div class="q-role">Directrice ou directeur général</div>
+    </div>
+    <div class="foot">EXEMPLE · CITATION FICTIVE</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">CMP-01 · variante matrice de valeur</span><h2>Matrice de valeur</h2>
+    <dl>
+      <dt>Intention</dt><dd>Dire, pilier par pilier, ce que l'entreprise apporte. Tableau à filet encre, première colonne en gras, précision en sous-ligne. Deux colonnes : la troisième n'existe que si elle dit ce que le nom du pilier ne dit pas.</dd>
+      <dt>Pas pour</dt><dd>Des chiffres (DON-05) ; un choix recommandé (CMP-03) ; une comparaison avec un concurrent nommé (liste noire N10).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>, en accent. <b>Titre</b> : une affirmation qui nomme son sujet. <b>5 lignes maximum, 3 colonnes maximum.</b> La colonne 1 nomme le pilier, sa sous-ligne le précise. Une phrase par cellule. Le sujet de la phrase est dans l'en-tête, pas répété dans chaque cellule. Aucune ligne de conclusion en bas.</dd>
+      <dt>Densité</dt><dd><b>3 niveaux</b> : eyebrow, titre, tableau.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Contrat d'entretien · Ce qu'il couvre</div>
+        <div class="title">Le contrat annuel <em>couvre</em> la machine, du premier diagnostic à la pièce remplacée.</div>
+      </div>
+      <div class="zone">
+        <table class="tbl">
+          <tr><th class="w4">Volet du contrat</th><th>Ce que l'entreprise apporte</th></tr>
+          <tr><td>Inventaire des machines<span class="sub">Fiche machine · Registre de sécurité</span></td><td>Recense les machines du site, leur âge et leur historique de pannes, et tient la fiche à jour.</td></tr>
+          <tr><td>Entretien préventif<span class="sub">Calendrier annuel · Deux visites</span></td><td>Planifie les visites hors production et remplace les pièces d'usure avant la panne.</td></tr>
+          <tr><td>Diagnostic à distance<span class="sub">Relevés · Appel vidéo</span></td><td>Analyse les relevés de la machine et prépare la visite avec les bonnes pièces.</td></tr>
+          <tr><td>Dépannage<span class="sub">Délai garanti · Astreinte</span></td><td>Envoie un technicien formé à la machine, avec un délai d'arrivée écrit dans le contrat.</td></tr>
+          <tr><td>Rapport annuel<span class="sub">Coût par machine · Pannes</span></td><td>Présente le coût d'entretien de chaque machine et les remplacements à prévoir.</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">SYS-02 · processus et système</span><h2>Couches</h2>
+    <dl>
+      <dt>Intention</dt><dd>Montrer ce qui repose sur quoi. Chaque couche dépend de celle du dessous, et les couches se répartissent sur la zone. La couche dont parle le titre est en accent. Deux blocs peuvent partager un niveau quand ils reposent sur le même socle. Une accolade, dans la colonne d'attribut, regroupe plusieurs couches sous un nom.</dd>
+      <dt>Pas pour</dt><dd>Des flux entre composants (SYS-03) ; un ordre dans le temps (TPS-01).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>, en accent. <b>Titre</b> : une affirmation qui nomme son sujet. <b>3 à 6 couches</b> empilées, <b>2 blocs au plus</b> par couche (<code>tier</code>). Par bloc : nom de <b>4 mots maximum</b>, une ligne de <b>12 mots maximum</b>. Une étiquette <code>tag</code> sur le nom, facultative. Colonne d'attribut à droite facultative (<code>layers attr</code>), <b>3 mots maximum</b> par cellule ; <code>span-2</code> à <code>span-4</code> pour une accolade. <b>Une couche en accent</b> (<code>layer hi</code>). L'ordre a un sens : chaque couche dépend de celle du dessous. Pas de flèche, pas de phrase de clôture.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : eyebrow, titre, noms, lignes. L'attribut est une colonne, pas une bande.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Accueil unique · L'architecture</div>
+        <div class="title">Un seul <em>dossier client</em> relie l'accueil, les techniciens et la facturation.</div>
+      </div>
+      <div class="zone">
+        <div class="layers attr">
+          <div class="layer"><div class="ln">Règles de service</div><p>Priorités, délais garantis, droits d'accès, conditions du contrat.</p></div>
+          <div class="lattr"></div>
+          <div class="layer hi"><div class="ln">Accueil unique<span class="tag">NOUVEAU</span></div><p>Téléphone, courriel et espace client arrivent dans une seule file.</p></div>
+          <div class="lattr span-2">Le service client</div>
+          <div class="tier">
+            <div class="layer"><div class="ln">Planification<span class="tag">NOUVEAU</span></div><p>Agenda des techniciens, compétences, pièces et trajets.</p></div>
+            <div class="layer"><div class="ln">Dossier client</div><p>Les machines, les contrats et l'historique des interventions.</p></div>
+          </div>
+          <div class="layer"><div class="ln">Outils existants</div><p>Là où la donnée est saisie : facturation, stock, paie, messagerie.</p></div>
+          <div class="lattr"></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">SYS-02 · variante pile détaillée</span><h2>Couches, pile détaillée</h2>
+    <dl>
+      <dt>Intention</dt><dd>Même squelette, même ordre, pour une annexe technique. Chaque couche nomme ses composants au lieu de les résumer : le nom à gauche, les composants en pastilles à droite. Une couche sans composants garde sa ligne.</dd>
+      <dt>Pas pour</dt><dd>La slide principale : la pile simple suffit à dire ce qui repose sur quoi. Plus de 6 couches, ou des flux entre composants (SYS-03).</dd>
+      <dt>Contrat</dt><dd>Celui de SYS-02, eyebrow compris, avec la classe <code>layers attr dense</code>. La ligne d'un bloc devient <b>2 à 6 composants</b> (<code>part</code>), <b>12 mots maximum</b> par bloc. Une étiquette <code>tag</code> par composant, facultative. Au-delà, le détail va dans la page source, pas sur la slide.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : eyebrow, titre, noms, composants.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Annexe A · Le détail des couches</div>
+        <div class="title">Chaque demande passe par <em>une seule file</em> avant d'arriver chez un technicien.</div>
+      </div>
+      <div class="zone">
+        <div class="layers attr dense">
+          <div class="layer"><div class="ln">Règles</div><div class="parts"><span class="part">Priorités</span><span class="part">Délais garantis</span><span class="part">Droits d'accès</span><span class="part">Contrats</span></div></div>
+          <div class="lattr"></div>
+          <div class="layer"><div class="ln">Canaux</div><div class="parts"><span class="part">Téléphone</span><span class="part">Courriel</span><span class="part">Espace client</span><span class="part">Application mobile<span class="tag">NOUVEAU</span></span><span class="part">Agence</span></div></div>
+          <div class="lattr span-4">Le service client</div>
+          <div class="layer hi"><div class="ln">File unique</div><div class="parts"><span class="part">Tri des demandes<span class="tag">NOUVEAU</span></span><span class="part">Affectation</span><span class="part">Suivi des délais</span></div></div>
+          <div class="layer"><div class="ln">Modèles de réponse</div><p>Une seule bibliothèque, relue chaque mois par l'accueil.</p></div>
+          <div class="tier">
+            <div class="layer"><div class="ln">Planification</div><div class="parts"><span class="part">Agenda</span><span class="part">Compétences<span class="tag">NOUVEAU</span></span><span class="part">Trajets</span><span class="part">Pièces<span class="tag">NOUVEAU</span></span></div></div>
+            <div class="layer"><div class="ln">Dossier client</div><div class="parts"><span class="part">Machines</span><span class="part">Contrats<span class="tag">NOUVEAU</span></span><span class="part">Interventions</span><span class="part">Devis</span><span class="part">Factures</span></div></div>
+          </div>
+          <div class="layer"><div class="ln">Outils existants</div><div class="parts"><span class="part">Facturation</span><span class="part">Stock</span><span class="part">Paie</span><span class="part">Messagerie</span><span class="part">Téléphonie</span><span class="part">Cartes</span></div></div>
+          <div class="lattr"></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">CMP-05 · comparaison</span><h2>Échelle ordonnée</h2>
+    <dl>
+      <dt>Intention</dt><dd>Montrer des niveaux qui se suivent sur un seul axe. Les échelons montent de gauche à droite : la hauteur dit le rang, la rampe le numérote. Les deux pôles sont nommés sur l'axe, au pied. Ce que chaque niveau ouvre est ancré en bas de l'échelon.</dd>
+      <dt>Pas pour</dt><dd>Des éléments sans ordre (ARG-03) ; des scores par domaine (LIV-04).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>, en accent. <b>Titre</b> : une affirmation qui nomme son sujet. <b>3 à 5 échelons</b> (<code>ladder n3</code> à <code>n5</code>). <b>Les deux pôles nommés.</b> Par échelon : numéro et nom de <b>3 mots maximum</b> sur une ligne, critère observable de <b>15 mots maximum</b>. Ce que le niveau ouvre (<code>opens</code>), facultatif, <b>4 mots maximum</b>. <b>2 marqueurs au plus</b> (<code>pill accent</code> : actuel, cible). Un seul axe (porte 1). Pas d'autre étiquette.</dd>
+      <dt>Densité</dt><dd><b>2 niveaux sur la slide</b> (eyebrow, titre), <b>3 dans l'échelon</b> (nom, critère, ouverture).</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Formation · Les niveaux</div>
+        <div class="title">Chaque niveau validé <em>ouvre</em> des interventions plus complexes.</div>
+      </div>
+      <div class="zone stack">
+        <div class="ladder n5">
+          <div class="rung"><div class="rn"><span class="n">1</span>Accueil</div><p>Enregistre une demande et identifie la machine concernée.</p><div class="opens"><svg class="ico" viewBox="0 0 44 44"><rect x="9" y="20" width="26" height="18" rx="3"/><path d="M15 20v-6a7 7 0 0 1 13.5-2.6"/></svg>Réponse au client</div></div>
+          <div class="rung"><div class="rn"><span class="n">2</span>Entretien</div><p>Réalise une visite préventive en suivant la liste de contrôle.</p><div class="opens"><svg class="ico" viewBox="0 0 44 44"><rect x="9" y="20" width="26" height="18" rx="3"/><path d="M15 20v-6a7 7 0 0 1 13.5-2.6"/></svg>Visites simples</div></div>
+          <div class="rung"><div class="rn"><span class="n">3</span>Dépannage</div><p>Trouve la cause d'une panne courante et remplace la pièce.</p><div class="opens"><svg class="ico" viewBox="0 0 44 44"><rect x="9" y="20" width="26" height="18" rx="3"/><path d="M15 20v-6a7 7 0 0 1 13.5-2.6"/></svg>Pannes courantes</div></div>
+          <div class="rung"><div class="rn"><span class="n">4</span>Expertise</div><p>Règle une panne rare et rédige la procédure pour les autres techniciens.</p><div class="opens"><svg class="ico" viewBox="0 0 44 44"><rect x="9" y="20" width="26" height="18" rx="3"/><path d="M15 20v-6a7 7 0 0 1 13.5-2.6"/></svg>Pannes rares</div></div>
+          <div class="rung"><div class="rn"><span class="n">5</span>Référence technique</div><p>Forme les techniciens et valide les nouvelles procédures de l'agence.</p><div class="opens"><svg class="ico" viewBox="0 0 44 44"><rect x="9" y="20" width="26" height="18" rx="3"/><path d="M15 20v-6a7 7 0 0 1 13.5-2.6"/></svg>Formation</div></div>
+        </div>
+        <div class="ladder-axis"><span>Exécute</span><div class="line"></div><span>Transmet</span></div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">ARG-02 · argument</span><h2>Rangée de chiffres clés</h2>
+    <dl>
+      <dt>Intention</dt><dd>Trois ou quatre chiffres qui décrivent ensemble <b>une même chose</b>. Les chiffres sont le héros ; le titre dit ce que l'ensemble signifie. Une ligne de lecture facultative, ancrée en bas, porte le principe et le mécanisme.</dd>
+      <dt>Pas pour</dt><dd>Un seul chiffre (ARG-01) ; des chiffres dans le temps (DON-02) ; plus de quatre chiffres (DON-05) ; des chiffres de périmètres différents.</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>, en accent ; une réserve le rejoint après un « · ». <b>Titre</b> de <b>12 mots maximum</b>, qui dit ce que l'ensemble signifie. Une <b>légende de rangée</b> (<code>keycap</code>) nomme la mesure en <b>encre, à la taille d'accroche</b>, suivie de sa réserve et de sa source en corps (<code>span</code>). Jamais en mono gris : c'est elle qui dit ce que sont les chiffres. <b>3 ou 4 chiffres</b>, jamais 5, de <b>6 caractères maximum</b> (<code>keynums</code>, <code>n4</code> à quatre). Légende de <b>5 mots maximum</b>. Même périmètre, même date, <b>une seule source</b>. Jauge (<code>meter</code>, <code>--w</code>) seulement quand chaque chiffre est un pourcentage d'un tout de 100 (une part de temps, un taux) : elle donne l'ordre de grandeur d'un coup d'œil. Jamais pour des volumes. <b>Ligne de lecture</b> (<code>keyline</code>) facultative : une citation à gauche, le mécanisme en <b>6 pastilles au plus</b> à droite.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : eyebrow, titre, la rangée (légende de rangée, chiffres et légendes, comme un en-tête et ses cellules), ligne de lecture. La ligne de lecture porte la voix du propriétaire ou le mécanisme, jamais une redite du titre.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Accueil unique · Objectifs du pilote</div>
+        <div class="title">Le pilote vise d'abord <em>la première réponse</em>.</div>
+      </div>
+      <div class="zone stack">
+        <div class="keyrow">
+          <div class="keycap">Part des demandes traitées dans le délai<span>Objectifs du pilote, à mesurer dans deux agences</span></div>
+          <div class="keynums">
+            <div class="keynum"><div class="rule"></div><div class="stat">90<small>%</small></div><div class="kl">Première réponse</div><div class="meter" style="--w:.9"></div></div>
+            <div class="keynum"><div class="rule"></div><div class="stat">65<small>%</small></div><div class="kl">Visite planifiée</div><div class="meter" style="--w:.65"></div></div>
+            <div class="keynum"><div class="rule"></div><div class="stat">40<small>%</small></div><div class="kl">Panne réparée</div><div class="meter" style="--w:.4"></div></div>
+          </div>
+        </div>
+        <div class="keyline anchor">
+          <div class="quote">« Le client doit savoir le jour même qui s'occupe de lui. »<cite>Direction du service client · mai 2026</cite></div>
+          <div class="mech"><div class="mk">Quatre moyens pour tenir les délais</div>
+            <div class="parts"><span class="part">File unique</span><span class="part">Tri des demandes</span><span class="part">Agenda partagé</span><span class="part">Stock par agence</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">CMP-02 · comparaison</span><h2>Deux colonnes contrastées</h2>
+    <dl>
+      <dt>Intention</dt><dd><b>Un même sujet dans deux états</b> (avant et après, actuel et cible) ou <b>de part et d'autre d'une frontière</b> (inclus et exclu). Chaque ligne traite la même dimension des deux côtés : l'œil lit en travers et voit l'écart. La cible est à droite, encadrée d'accent.</dd>
+      <dt>Pas pour</dt><dd>Deux sujets différents côte à côte (ARG-04, CMP-01) ; trois options ou plus (CMP-03) ; une trajectoire en étapes (TPS-01).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>, en accent. <b>Titre</b> de <b>12 mots maximum</b>, qui nomme le changement. En-têtes de <b>3 mots maximum</b>, la cible à droite. <b>3 à 5 lignes appariées</b>, chacune nommée par sa dimension (<b>3 mots maximum</b>). Cellule de <b>12 mots maximum</b>. Une flèche par ligne pour un changement d'état ; la variante <code>bound</code> (frontière : inclus et exclu) n'en a pas.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : eyebrow, titre, en-têtes, cellules. La dimension compte avec les cellules.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Le traitement des demandes</div>
+        <div class="title">Chaque outil livré <em>remplace une saisie manuelle</em>.</div>
+      </div>
+      <div class="zone">
+        <div class="contrast">
+          <div class="crow hd"><div class="cd"></div><div class="cf">Aujourd'hui</div><div class="ca"></div><div class="ct">Avec l'accueil unique</div></div>
+          <div class="crow"><div class="cd">Réception</div><div class="cf">Chaque agence lit sa propre boîte de messagerie.</div><div class="ca"></div><div class="ct">Toutes les demandes arrivent dans une seule file.</div></div>
+          <div class="crow"><div class="cd">Priorité</div><div class="cf">Le conseiller décide de l'urgence au cas par cas.</div><div class="ca"></div><div class="ct">La règle de priorité s'applique selon la machine et le contrat.</div></div>
+          <div class="crow"><div class="cd">Affectation</div><div class="cf">Le chef d'agence appelle les techniciens un par un.</div><div class="ca"></div><div class="ct">L'agenda propose le technicien disponible le plus proche.</div></div>
+          <div class="crow"><div class="cd">Suivi</div><div class="cf">Le client rappelle pour connaître l'avancement.</div><div class="ca"></div><div class="ct">Le client reçoit un message à chaque étape.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">SYS-08 · processus et système</span><h2>Tranches verticales</h2>
+    <dl>
+      <dt>Intention</dt><dd>Montrer une <b>méthode de construction</b> : tranche par tranche, pas couche par couche. Les couches (les dimensions d'une stratégie, les briques d'un système) sont des bandes horizontales ; chaque tranche (un cas d'usage, un lot) est une carte verticale qui les coupe toutes, avec une pièce de chaque couche. La colonne en pointillé dit que la méthode continue.</dd>
+      <dt>Pas pour</dt><dd>Un planning ou un ordre de priorité (TPS-01, TPS-02) ; une pile sans tranche (SYS-02) ; une comparaison de projets (CMP-01).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>. <b>Titre</b> : la méthode, <b>12 mots maximum</b>. <b>Accroche</b> facultative d'une phrase, qui dit ce que la méthode refuse. <b>3 ou 4 couches</b> (<code>vs-band</code>), nommées en <b>3 mots maximum</b>, chacune dans sa couleur. <b>2 à 4 tranches</b> (<code>vs n2</code> à <code>n4</code>), chacune avec un numéro, un nom de <b>4 mots maximum</b>, et <b>une cellule par couche</b> (<code>vs-c</code> et la classe de la couche) de <b>8 mots maximum</b>. Une colonne <code>next</code> en pointillé.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : eyebrow, titre, accroche, grille (noms de couches, tranches et cellules comptent comme un tableau).</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Nouveaux services · Calendrier</div>
+        <div class="title">Le dépannage urgent <em>ouvre la voie</em> aux deux autres services.</div>
+        <p class="lede">Trois services en un an, chacun complet pour le client dès son ouverture.</p>
+      </div>
+      <div class="zone">
+        <div class="vs n3">
+          <div class="vs-band b1 cat-4">Service rendu</div>
+          <div class="vs-band b2 cat-3">Organisation</div>
+          <div class="vs-band b3 cat-2">Compétences</div>
+          <div class="vs-band b4 cat-1">Outils</div>
+          <div class="vs-slice c1"><div class="vs-h"><span class="n">01</span>Dépannage urgent</div><div class="vs-c cat-4">Technicien sur place le jour même.</div><div class="vs-c cat-3">Astreinte partagée entre deux agences.</div><div class="vs-c cat-2">Diagnostic par téléphone.</div><div class="vs-c cat-1">File unique et règle de priorité.</div></div>
+          <div class="vs-slice c2"><div class="vs-h"><span class="n">02</span>Entretien annuel</div><div class="vs-c cat-4">Visites planifiées, pannes évitées.</div><div class="vs-c cat-3">Calendrier commun aux agences.</div><div class="vs-c cat-2">Liste de contrôle par machine.</div><div class="vs-c cat-1">Agenda partagé, fiches machine.</div></div>
+          <div class="vs-slice c3"><div class="vs-h"><span class="n">03</span>Devis en ligne</div><div class="vs-c cat-4">Prix connu avant la visite.</div><div class="vs-c cat-3">Un responsable des tarifs.</div><div class="vs-c cat-2">Lecture d'un contrat d'entretien.</div><div class="vs-c cat-1">Catalogue de prix, espace client.</div></div>
+          <div class="vs-slice next"><div class="vs-h">À choisir</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">SYS-09 · processus et système</span><h2>Fiche composant</h2>
+    <dl>
+      <dt>Intention</dt><dd>Une slide par composant d'un système, <b>toutes au même gabarit</b>, pour qu'un lecteur technique les lise vite et les compare. Un deck de référence, lu plus que projeté : la densité est plus haute que sur une slide d'argument, par construction.</dd>
+      <dt>Pas pour</dt><dd>Un deck de direction (SYS-02 ou SYS-03 suffisent) ; un composant sans décision ouverte ni choix d'hébergement.</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : plan · composant, étiquette de marque si besoin. <b>Titre</b> : une affirmation qui nomme le composant, <b>12 mots maximum</b>. <b>Localisateur</b> (<code>.loc</code>) : le plan du système en miniature, le composant allumé. <b>Phrase simple</b> facultative, seulement si elle ajoute un fait que le titre n'a pas. <b>Comment ça marche</b> : <b>3 à 5 puces</b> d'une ou deux lignes. <b>Fiche</b> à droite : hébergement, construire ou acheter, calcul, phase 1 (statut lisible : « Nécessaire », « Version réduite », « Plus tard »). <b>Décisions ouvertes</b> : <b>1 à 3</b>, chacune avec qui décide. Aucune cellule ne répète une puce ; une décision n'apparaît que sur une slide.</dd>
+      <dt>Densité</dt><dd><b>5 bandes par construction</b> (eyebrow, titre, puces, fiche, décisions), acceptées pour ce seul patron. Tout ce qui se répète d'une bande à l'autre est coupé.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="loc"><div class="z za"><i></i><i></i><i class="on"></i><i></i><i></i></div><div class="r"><div class="z zb"><i></i><i></i><i></i></div><div class="z zc"><i></i><i></i><i></i></div></div><div class="z zd"><i></i><i></i></div></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Accueil unique · File des demandes</div>
+        <div class="title">La file unique est la <em>seule entrée</em> des demandes des clients.</div>
+      </div>
+      <div class="zone">
+        <div class="cs">
+          <div class="cs-main"><p class="plain">Elle reçoit la demande, applique la règle de priorité et garde la trace de chaque étape.</p><div class="cs-lbl">Comment ça marche</div><ul><li>Téléphone, courriel et espace client alimentent la même file.</li><li><b>Trois types de demande :</b> panne, entretien, question de facturation.</li><li>La machine est retrouvée à partir du numéro de contrat.</li><li>Une demande sans réponse après 4 heures remonte au responsable.</li><li>Le client reçoit un message à chaque changement d'étape.</li></ul></div>
+          <div class="cs-side"><dl class="sheet"><dt>Hébergement</dt><dd>Chez l'éditeur de l'outil, en France. Une panne de la file arrête l'accueil.</dd><dt>Construire ou acheter</dt><dd>À trancher : outil du marché, module de l'outil de facturation, ou développement interne.</dd><dt>Volume</dt><dd>Environ 300 demandes par jour pour douze agences.</dd><dt>Phase 1</dt><dd><span class="ph min">Version réduite</span>Téléphone et courriel pour deux agences. L'espace client arrive en phase 2.</dd></dl></div>
+          <div class="cs-dec n3"><div class="cs-lbl">Décisions ouvertes</div><p>Quel délai avant l'alerte au responsable, la nuit et le week-end ?<span class="who">SERVICE CLIENT</span></p><p>Une file par région, ou une seule file pour les douze agences ?<span class="who">DIRECTION</span></p><p>Combien de temps conserver l'historique des demandes ?<span class="who">JURIDIQUE</span></p></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">STR-06 · variante fiche offre</span><h2>Fiche offre illustrée</h2>
+    <dl>
+      <dt>Intention</dt><dd>Présenter une offre dans le kit commercial, en couples clé / valeur. <b>L'illustration attitrée de l'offre</b> est à droite ; c'est la même dans tous les decks, elle devient le signe de l'offre.</dd>
+      <dt>Pas pour</dt><dd>Le cadre factuel d'une mission (périmètre et méthode, hypothèses et limites, fiche projet) : pas d'image là. Un argument (ARG-01).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : « L'offre » et son nom. <b>Titre</b> : ce que l'offre change pour le client, <b>12 mots maximum</b>. <b>5 couples au plus</b> (<code>dl.sheet</code>) : clé de <b>3 mots maximum</b>, en encre et en gras, jamais en mono gris ; valeur de <b>15 mots maximum</b>. <b>Une illustration</b> (<code>img.illo-card</code>), celle attribuée à l'offre dans la bibliothèque d'illustrations.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : eyebrow, titre, fiche, illustration.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">L'offre · Entretien annuel</div>
+        <div class="title">Un entretien planifié qui évite <em>l'arrêt de production</em>.</div>
+      </div>
+      <div class="zone sheet-illo">
+        <dl class="sheet">
+          <dt>Le besoin</dt><dd>Des machines disponibles pendant les périodes de forte activité.</dd>
+          <dt>Ce qui est livré</dt><dd>Deux visites par an, un rapport par machine, un plan de remplacement.</dd>
+          <dt>La démarche</dt><dd>Recenser, planifier, entretenir, puis mesurer les pannes évitées.</dd>
+          <dt>Pour qui</dt><dd>Ateliers et sites industriels de 5 à 200 machines.</dd>
+          <dt>Durée</dt><dd>Un an renouvelable, avec un préavis de deux mois.</dd>
+        </dl>
+        <img class="illo-card" src="assets/illustrations/regles.svg" alt="">
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">STR-01 · variante réponse en groupement</span><h2>Couverture co-marquée</h2>
+    <dl>
+      <dt>Intention</dt><dd>Une offre portée par plusieurs sociétés pour un client nommé. Votre marque reste en tête, les partenaires suivent (<code>.cobrand</code>, qui remplace <code>.logo</code> sur toutes les slides du deck). Le logo du client prend la place de l'overline (<code>.client</code>).</dd>
+      <dt>Pas pour</dt><dd>Un deck porté par votre seule société (STR-01) ; un mur de logos (liste noire N3).</dd>
+      <dt>Contrat</dt><dd>Comme STR-01 : titre de <b>8 mots maximum</b>, un mot en accent, rail de <b>4 à 6 lignes</b> de provenance (client, marché, solution, groupement, version), une mention de diffusion. <b>L'objet de la couverture</b> est l'illustration de série du sujet du marché (<code>.cover-illo</code>), jamais reprise ailleurs dans le deck. Logos partenaires à hauteur optique égale, <b>3 marques au plus</b> dans l'en-tête.</dd>
+      <dt>Densité</dt><dd><b>3 niveaux</b> : mention, titre, rail. Les logos sont de l'habillage.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="cobrand"><span class="marque"></span><i></i><span class="ph">PARTENAIRE</span><i></i><span class="ph">ÉDITEUR</span></div>
+    <div class="cover-text">
+      <div class="kicker accent">CONFIDENTIEL · CLIENT</div>
+      <div class="title display">L'entretien des machines, <em>sur trois ans</em>.</div>
+      <div class="rail">CLIENT .......... <b>NOM DU CLIENT</b>
+MARCHÉ .......... <b>OBJET DU MARCHÉ</b>
+SOLUTION ........ <b>PRODUIT DE L'ÉDITEUR</b>
+GROUPEMENT ...... <b>VOTRE SOCIÉTÉ · PARTENAIRE</b>
+VERSION ......... <b>V1 · JJ MOIS AAAA</b></div>
+    </div>
+    <img class="cover-illo" src="assets/illustrations/acces.svg" alt="">
+    <div class="rule base"></div>
+    <div class="foot">RÉPONSE À L'APPEL D'OFFRES</div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">STR-02 · structure</span><h2>Synthèse exécutive</h2>
+    <dl>
+      <dt>Intention</dt><dd>Toute la réponse du deck en 30 secondes : la conclusion, et les arguments qui la portent. « La slide la plus importante de tout deck client. » Elle vient en slide 2.</dd>
+      <dt>Pas pour</dt><dd>Résumer une seule partie (ARG-01) ; annoncer le plan (STR-03) ; récapituler en fin de deck (liste noire N14).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>. <b>Titre</b> = la réponse, <b>14 mots maximum</b>. <b>3 arguments, 4 au plus</b> (<code>.exec.n4</code>). Par argument : une <b>assertion de 12 mots maximum</b>, qui reprend le titre d'une slide du deck (test des titres seuls), puis une <b>preuve de 20 mots maximum</b> qui contient un chiffre ou un fait nommé, le chiffre en gras. Numéros dans la rampe (3 arguments : r1, r4, r7 ; 4 : r1, r3, r5, r7). Aucune étiquette Situation / Complication.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : eyebrow, titre, assertion, preuve.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Synthèse · Proposition d'accueil unique</div>
+        <div class="title">Un accueil unique divise par deux le délai de réponse, <em>à coût constant</em>.</div>
+      </div>
+      <div class="zone">
+        <div class="exec">
+          <div class="ex"><div class="n r1">01</div><div class="as">Le délai de réponse passe de 9 heures à 4.</div><div class="pr">Mesuré dans <b>3 agences</b> comparables, après six mois de service.</div></div>
+          <div class="ex"><div class="n r4">02</div><div class="as">Le coût annuel reste dans le budget actuel.</div><div class="pr"><b>1,8 M€ HT</b> par an, contre 1,9 M€ pour l'organisation actuelle.</div></div>
+          <div class="ex"><div class="n r7">03</div><div class="as">La bascule se fait en douze semaines, sans interruption.</div><div class="pr">Trois phases, un jalon de validation à <b>la semaine 6</b>.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">DON-02 · données</span><h2>Évolution en colonnes</h2>
+    <dl>
+      <dt>Intention</dt><dd>Une tendance, et l'événement qui l'explique. Colonnes jusqu'à 8 périodes, courbe au-delà.</dd>
+      <dt>Pas pour</dt><dd>Comparer des catégories (DON-01) ; deux dates seulement (CMP-02, ou les deux chiffres en ARG-02).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : la mesure et son unité. <b>Titre</b> de <b>12 mots maximum</b>, qui donne l'ampleur et la période. <b>8 périodes</b> au plus, <b>3 séries</b> au plus, une seule en accent (<code>.cc-b</code>, puis <code>.s2</code>, <code>.mute</code>). À une seule série, les colonnes hors du message passent en gris (<code>.mute</code>). Hauteur = donnée (<code>--v</code> sur <code>--max</code>). Valeur au-dessus de chaque colonne, pas de quadrillage. <b>2 annotations</b> au plus (<code>.cc-span</code>, <code>--c</code> = colonnes couvertes), 6 mots, plus une ligne de détail ; celle dont parle le titre en accent. Légende sur une ligne (<code>.cc-key</code>) dès deux séries. Variante <b>fantôme</b> (<code>.ghost</code>) : une valeur qui existe mais n'est pas due (offerte, reportée).</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : eyebrow, titre, graphique, annotations.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Revue de service · Délai de réponse, en heures</div>
+        <div class="title">Le délai de réponse aux urgences a baissé de <em>60 %</em> en huit mois.</div>
+      </div>
+      <div class="zone">
+        <div class="colchart" style="--p:8;--max:12">
+          <div class="cc-key"><span>Demandes urgentes</span><span class="s2">Demandes courantes</span></div>
+          <div class="cc-span" style="--c:1/4">Avant la file unique<small>Tri à la main</small></div>
+          <div class="cc-span hi" style="--c:4/9">Après la file unique<small>Tri par règles, −60 % sur les urgences</small></div>
+                    <div class="cc-g"><div class="cc-b" style="--v:10"><span>10</span></div><div class="cc-b s2" style="--v:11"><span>11</span></div></div>
+          <div class="cc-g"><div class="cc-b" style="--v:9.5"><span>9,5</span></div><div class="cc-b s2" style="--v:10.5"><span>10,5</span></div></div>
+          <div class="cc-g"><div class="cc-b" style="--v:9"><span>9</span></div><div class="cc-b s2" style="--v:10"><span>10</span></div></div>
+          <div class="cc-g"><div class="cc-b" style="--v:7"><span>7</span></div><div class="cc-b s2" style="--v:9"><span>9</span></div></div>
+          <div class="cc-g"><div class="cc-b" style="--v:5.5"><span>5,5</span></div><div class="cc-b s2" style="--v:8"><span>8</span></div></div>
+          <div class="cc-g"><div class="cc-b" style="--v:4.5"><span>4,5</span></div><div class="cc-b s2" style="--v:7"><span>7</span></div></div>
+          <div class="cc-g"><div class="cc-b" style="--v:4"><span>4</span></div><div class="cc-b s2" style="--v:6.5"><span>6,5</span></div></div>
+          <div class="cc-g"><div class="cc-b" style="--v:4"><span>4</span></div><div class="cc-b s2" style="--v:6"><span>6</span></div></div>
+          <div class="cc-x">Janv.</div><div class="cc-x">Févr.</div><div class="cc-x">Mars</div><div class="cc-x">Avr.</div>
+          <div class="cc-x">Mai</div><div class="cc-x">Juin</div><div class="cc-x">Juil.</div><div class="cc-x">Août</div>
+        </div>
+      </div>
+    </div>
+  <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">DON-03 · données · variante double</span><h2>Cascade</h2>
+    <dl>
+      <dt>Intention</dt><dd>Ce qui explique l'écart entre deux totaux. La variante double (<code>.cascs</code>) montre deux périmètres côte à côte, <b>à la même échelle</b>, quand le même pont se lit sur les deux.</dd>
+      <dt>Pas pour</dt><dd>Une composition sans écart (DON-04) ; plus de 7 contributions (DON-05).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : la mesure, l'unité, l'hypothèse. <b>Titre</b> de <b>12 mots maximum</b>, qui nomme le premier moteur de l'écart. Une barre de départ, <b>3 à 7 contributions</b>, une barre d'arrivée. Chaque barre va de <code>--a</code> à <code>--b</code> ; <code>--e</code> est le niveau d'où part le pointillé. Valeur sur chaque barre, signe compris. Totaux en encre, <b>les contributions dont parle le titre en accent</b> (<code>.hi</code>), les autres en gris. Pas de rouge. <b>Somme exacte.</b> En double : une tête par périmètre, son nom et son écart total.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : eyebrow, titre, tête de périmètre, graphique.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Coût annuel · M€ HT</div>
+        <div class="title">Le regroupement de l'accueil porte <em>l'essentiel</em> de la baisse du coût.</div>
+      </div>
+      <div class="zone">
+        <div class="cascs">
+          <div class="cpanel">
+            <div class="cp-h"><span class="nm">Périmètre France</span><span class="d">−1,0 M€<small>−25 %</small></span></div>
+            <div class="casc" style="--max:5;--n:5">
+              <div class="cb tot" style="--a:0;--b:4;--e:4"><span class="v">4,0</span></div>
+              <div class="cb hi" style="--a:3.2;--b:4;--e:3.2"><span class="v">−0,8</span></div>
+              <div class="cb" style="--a:2.9;--b:3.2;--e:2.9"><span class="v">−0,3</span></div>
+              <div class="cb" style="--a:2.9;--b:3;--e:3"><span class="v">+0,1</span></div>
+              <div class="cb tot end" style="--a:0;--b:3"><span class="v">3,0</span></div>
+              <div class="cx tot">Coût actuel</div><div class="cx">Accueil unique</div><div class="cx">Outillage</div><div class="cx">Pilotage</div><div class="cx tot">Coût cible</div>
+            </div>
+          </div>
+          <div class="cpanel">
+            <div class="cp-h"><span class="nm">France et Belgique</span><span class="d">−1,3 M€<small>−26 %</small></span></div>
+            <div class="casc" style="--max:5;--n:5">
+              <div class="cb tot" style="--a:0;--b:5;--e:5"><span class="v">5,0</span></div>
+              <div class="cb hi" style="--a:4;--b:5;--e:4"><span class="v">−1,0</span></div>
+              <div class="cb" style="--a:3.6;--b:4;--e:3.6"><span class="v">−0,4</span></div>
+              <div class="cb" style="--a:3.6;--b:3.7;--e:3.7"><span class="v">+0,1</span></div>
+              <div class="cb tot end" style="--a:0;--b:3.7"><span class="v">3,7</span></div>
+              <div class="cx tot">Coût actuel</div><div class="cx">Accueil unique</div><div class="cx">Outillage</div><div class="cx">Pilotage</div><div class="cx tot">Coût cible</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">DON-05 · données</span><h2>Tableau de chiffres</h2>
+    <dl>
+      <dt>Intention</dt><dd>Des chiffres que le lecteur lira ligne par ligne, avec un total : un chiffrage, un budget, un catalogue de prix.</dd>
+      <dt>Pas pour</dt><dd>Du texte (CMP-01) ; 3 ou 4 chiffres (ARG-02) ; un classement (DON-01).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le périmètre et l'unité. <b>Titre</b> de <b>12 mots maximum</b>. <b>7 lignes</b> au plus, <b>5 colonnes numériques</b> au plus, plus une colonne de libellés (<code>small</code> pour une précision). Chiffres alignés à droite, une unité par colonne, dans l'en-tête. En-tête de groupe facultatif (<code>tr.grp</code>). Une ligne de total (<code>tr.tot</code>). Une ligne ou une cellule en accent (<code>.hi</code>). <b>3 notes</b> au plus (<code>.tnotes</code>). En annexe, lu et non projeté : jusqu'à 6 colonnes numériques.</dd>
+      <dt>Densité</dt><dd><b>3 niveaux</b> : eyebrow, titre, tableau ; 4 avec les notes.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Proposition financière · € HT</div>
+        <div class="title">La mission coûte 149 k€ HT, dont <em>la moitié</em> en analyse.</div>
+      </div>
+      <div class="zone stack">
+        <table class="ntbl">
+          <tr><th>Lot</th><th>Jours</th><th>Taux journalier · €</th><th>Montant · €</th></tr>
+          <tr><td>Cadrage<small>Entretiens et périmètre</small></td><td>12</td><td>1 250</td><td class="d">15 000</td></tr>
+          <tr><td>Collecte</td><td>38</td><td>980</td><td class="d">37 240</td></tr>
+          <tr class="hi"><td>Analyse</td><td>70</td><td>1 080</td><td class="d">75 600</td></tr>
+          <tr><td>Restitution</td><td>18</td><td>1 180</td><td class="d">21 240</td></tr>
+          <tr class="tot"><td>Total HT</td><td>138</td><td></td><td class="d">149 080</td></tr>
+        </table>
+        <div class="tnotes"><p>Prix fermes pendant 90 jours.</p><p>Frais de déplacement facturés au réel.</p></div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">DON-05 · données · variante scénarios</span><h2>Matrice de scénarios</h2>
+    <dl>
+      <dt>Intention</dt><dd>Un même total sous deux hypothèses croisées (périmètre et volume, par exemple) : quatre chiffres qui se lisent en ligne et en colonne.</dd>
+      <dt>Pas pour</dt><dd>Un choix recommandé entre options (CMP-03) ; plus de deux valeurs par axe (DON-05).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : la mesure et l'unité. <b>Titre</b> de <b>12 mots maximum</b>, qui donne l'étendue. Axes nommés : lignes (<code>.sr</code>) et colonnes (<code>.sh</code>), <b>4 mots</b> plus une précision. Par cellule (<code>.sc</code>) : <b>un chiffre</b> de 6 caractères au plus, son unité, <b>un écart</b> et sa base. Une cellule en accent (<code>.hi</code>), celle dont parle le titre.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : eyebrow, titre, axes, cellules.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Coût sur trois ans · M€ HT</div>
+        <div class="title">Selon le périmètre, le service coûte de 1,5 à <em>4,7 M€</em>.</div>
+      </div>
+      <div class="zone">
+        <div class="scen">
+          <div></div><div class="sh">Volume bas<small>50 machines</small></div><div class="sh">Volume haut<small>200 machines</small></div>
+          <div class="sr">France<small>Un accueil, un site</small></div>
+          <div class="sc"><div class="stat">1,50<small>M€</small></div><div class="dl">−6 %<small>vs offre initiale</small></div></div>
+          <div class="sc"><div class="stat">2,60<small>M€</small></div><div class="dl">−10 %<small>vs offre initiale</small></div></div>
+          <div class="sr">France et Belgique<small>Deux accueils</small></div>
+          <div class="sc"><div class="stat">2,95<small>M€</small></div><div class="dl">−4 %<small>vs offre initiale</small></div></div>
+          <div class="sc hi"><div class="stat">4,70<small>M€</small></div><div class="dl">−11 %<small>vs offre initiale</small></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">CMP-02 · variante journal des modifications</span><h2>Journal des modifications</h2>
+    <dl>
+      <dt>Intention</dt><dd>Ce qui a changé d'une version à l'autre d'une offre, changement par changement, rangé en deux groupes. Variante de fidélité : sert à refaire un deck existant sans changer sa forme.</dd>
+      <dt>Pas pour</dt><dd>Un état actuel et un état cible (CMP-02) ; plus de 8 changements (annexe).</dd>
+      <dt>Contrat</dt><dd>Deux groupes (<code>.chg-col</code>), un bandeau chacun (<code>.chg-h</code>). <b>2 à 4 changements</b> par groupe (<code>.chg</code>) : nom, effet en pastille (<code>.fx</code>, 3 mots), ligne V2 en retrait, ligne V3 en encre (<code>.vv.v3</code>), 20 mots maximum par ligne.</dd>
+      <dt>Densité</dt><dd>Celle du deck source, en version miroir. Sinon 4 niveaux : eyebrow, titre, bandeau, changements.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Modifications</div>
+        <div class="title">Modifications V1 → V2</div>
+      </div>
+      <div class="zone">
+        <div class="chlog">
+          <div class="chg-col">
+            <div class="chg-h">Périmètre</div>
+            <div class="chg"><div class="chg-t">Sites couverts<span class="fx">→ Périmètre élargi</span></div><div class="vv"><b>V1</b>Deux sites dans l'Ouest.</div><div class="vv v3"><b>V2</b>Quatre sites, dont deux dans le Nord.</div></div>
+            <div class="chg"><div class="chg-t">Astreinte<span class="fx">→ Rôle renforcé</span></div><div class="vv"><b>V1</b>Astreinte assurée par le client.</div><div class="vv v3"><b>V2</b>Astreinte assurée par le prestataire.</div></div>
+          </div>
+          <div class="chg-col">
+            <div class="chg-h">Prix</div>
+            <div class="chg"><div class="chg-t">Taux journalier<span class="fx">→ Optimisation</span></div><div class="vv"><b>V1</b>1 050 € par jour.</div><div class="vv v3"><b>V2</b>980 € par jour.</div></div>
+            <div class="chg"><div class="chg-t">Outillage<span class="fx">→ Offert</span></div><div class="vv"><b>V1</b>Facturé dès le premier mois.</div><div class="vv v3"><b>V2</b>Inclus la première année.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">DON-03 · variante cascade avec encart</span><h2>Cascade avec encart</h2>
+    <dl>
+      <dt>Intention</dt><dd>Un seul pont entre deux totaux, avec le total d'arrivée et sa lecture dans une carte à gauche.</dd>
+      <dt>Pas pour</dt><dd>Deux périmètres (variante double).</dd>
+      <dt>Contrat</dt><dd>Comme DON-03. Carte (<code>.kcard</code>) : périmètre, total d'arrivée, rappel du total de départ, écart. Sous la carte, une lecture de <b>2 phrases</b> au plus.</dd>
+      <dt>Densité</dt><dd>4 niveaux : eyebrow, titre, encart, graphique.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Coût annuel · M€ HT</div>
+        <div class="title">Du coût actuel au coût cible</div>
+      </div>
+      <div class="zone casc-card">
+        <div class="casc-side">
+          <div class="kcard"><span class="kicker">Périmètre France</span><div class="stat">3,0<small>M€ HT</small></div><div class="kl">Coût cible, contre 4,0 M€ aujourd'hui</div><div class="dl">−1,0 M€ (−25 %)</div></div>
+          <p class="body">L'accueil unique porte 80 % de la baisse.</p>
+        </div>
+        <div class="casc" style="--max:5;--n:5">
+          <div class="cb tot" style="--a:0;--b:4;--e:4"><span class="v">4,0</span></div>
+          <div class="cb hi" style="--a:3.2;--b:4;--e:3.2"><span class="v">−0,8</span></div>
+          <div class="cb" style="--a:2.9;--b:3.2;--e:2.9"><span class="v">−0,3</span></div>
+          <div class="cb" style="--a:2.9;--b:3;--e:3"><span class="v">+0,1</span></div>
+          <div class="cb tot end" style="--a:0;--b:3"><span class="v">3,0</span></div>
+          <div class="cx tot">Coût actuel</div><div class="cx">Accueil unique</div><div class="cx">Outillage</div><div class="cx">Pilotage</div><div class="cx tot">Coût cible</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">DON-02 · variante courbe avec encadrés</span><h2>Courbe</h2>
+    <dl>
+      <dt>Intention</dt><dd>Une tendance en courbe, avec deux encadrés de lecture à droite. La courbe se trace avec <code>outils/courbe_svg.py</code> : la donnée reste dans le SVG.</dd>
+      <dt>Pas pour</dt><dd>Un classement (DON-01).</dd>
+      <dt>Contrat</dt><dd>Comme DON-02 : 2 séries au plus, une seule en accent, étiquette sur chaque point. Deux encadrés (<code>.note-c</code>) au plus : une période en titre, 2 phrases.</dd>
+      <dt>Densité</dt><dd>4 niveaux : eyebrow, titre, graphique, encadrés.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Revue de service · Délai de réponse, en heures</div>
+        <div class="title">Le délai de réponse aux urgences baisse depuis <em>avril</em>.</div>
+      </div>
+      <div class="zone lc-notes">
+        <svg class="lc" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet">
+<line class="gl" x1="64" y1="512.0" x2="976" y2="512.0"/>
+<text class="yl" x="50" y="517.0" text-anchor="end">0</text>
+<line class="gl" x1="64" y1="437.3" x2="976" y2="437.3"/>
+<text class="yl" x="50" y="442.3" text-anchor="end">2</text>
+<line class="gl" x1="64" y1="362.7" x2="976" y2="362.7"/>
+<text class="yl" x="50" y="367.7" text-anchor="end">4</text>
+<line class="gl" x1="64" y1="288.0" x2="976" y2="288.0"/>
+<text class="yl" x="50" y="293.0" text-anchor="end">6</text>
+<line class="gl" x1="64" y1="213.3" x2="976" y2="213.3"/>
+<text class="yl" x="50" y="218.3" text-anchor="end">8</text>
+<line class="gl" x1="64" y1="138.7" x2="976" y2="138.7"/>
+<text class="yl" x="50" y="143.7" text-anchor="end">10</text>
+<line class="gl" x1="64" y1="64.0" x2="976" y2="64.0"/>
+<text class="yl" x="50" y="69.0" text-anchor="end">12</text>
+<line class="ax" x1="64" y1="512" x2="976" y2="512"/>
+<text class="xl" x="121.0" y="548" text-anchor="middle">Janv.</text>
+<text class="xl" x="235.0" y="548" text-anchor="middle">Févr.</text>
+<text class="xl" x="349.0" y="548" text-anchor="middle">Mars</text>
+<text class="xl" x="463.0" y="548" text-anchor="middle">Avr.</text>
+<text class="xl" x="577.0" y="548" text-anchor="middle">Mai</text>
+<text class="xl" x="691.0" y="548" text-anchor="middle">Juin</text>
+<text class="xl" x="805.0" y="548" text-anchor="middle">Juil.</text>
+<text class="xl" x="919.0" y="548" text-anchor="middle">Août</text>
+<circle class="p1" cx="72" cy="22" r="8"/><text x="88" y="28" font-weight="600">Urgentes</text>
+<circle class="p2" cx="284" cy="22" r="8"/><text x="300" y="28" font-weight="600">Courantes</text>
+<polyline class="s1" points="121.0,138.7 235.0,157.3 349.0,176.0 463.0,250.7 577.0,306.7 691.0,344.0 805.0,362.7 919.0,362.7"/>
+<polyline class="s2" points="121.0,101.3 235.0,120.0 349.0,138.7 463.0,176.0 577.0,213.3 691.0,250.7 805.0,269.3 919.0,288.0"/>
+<circle class="p1" cx="121.0" cy="138.7" r="7"/>
+<text class="v1" x="121.0" y="168.7" text-anchor="middle">10</text>
+<circle class="p1" cx="235.0" cy="157.3" r="7"/>
+<text class="v1" x="235.0" y="187.3" text-anchor="middle">9,5</text>
+<circle class="p1" cx="349.0" cy="176.0" r="7"/>
+<text class="v1" x="349.0" y="206.0" text-anchor="middle">9</text>
+<circle class="p1" cx="463.0" cy="250.7" r="7"/>
+<text class="v1" x="463.0" y="280.7" text-anchor="middle">7</text>
+<circle class="p1" cx="577.0" cy="306.7" r="7"/>
+<text class="v1" x="577.0" y="336.7" text-anchor="middle">5,5</text>
+<circle class="p1" cx="691.0" cy="344.0" r="7"/>
+<text class="v1" x="691.0" y="374.0" text-anchor="middle">4,5</text>
+<circle class="p1" cx="805.0" cy="362.7" r="7"/>
+<text class="v1" x="805.0" y="392.7" text-anchor="middle">4</text>
+<circle class="p1" cx="919.0" cy="362.7" r="7"/>
+<text class="v1" x="919.0" y="392.7" text-anchor="middle">4</text>
+<circle class="p2" cx="121.0" cy="101.3" r="7"/>
+<text class="v2" x="121.0" y="85.3" text-anchor="middle">11</text>
+<circle class="p2" cx="235.0" cy="120.0" r="7"/>
+<text class="v2" x="235.0" y="104.0" text-anchor="middle">10,5</text>
+<circle class="p2" cx="349.0" cy="138.7" r="7"/>
+<text class="v2" x="349.0" y="122.7" text-anchor="middle">10</text>
+<circle class="p2" cx="463.0" cy="176.0" r="7"/>
+<text class="v2" x="463.0" y="160.0" text-anchor="middle">9</text>
+<circle class="p2" cx="577.0" cy="213.3" r="7"/>
+<text class="v2" x="577.0" y="197.3" text-anchor="middle">8</text>
+<circle class="p2" cx="691.0" cy="250.7" r="7"/>
+<text class="v2" x="691.0" y="234.7" text-anchor="middle">7</text>
+<circle class="p2" cx="805.0" cy="269.3" r="7"/>
+<text class="v2" x="805.0" y="253.3" text-anchor="middle">6,5</text>
+<circle class="p2" cx="919.0" cy="288.0" r="7"/>
+<text class="v2" x="919.0" y="272.0" text-anchor="middle">6</text>
+</svg>
+
+        <div class="notes">
+          <div class="note-c"><h5>Janvier → mars · avant</h5><p>Tri à la main, délai stable autour de 10 heures.</p></div>
+          <div class="note-c"><h5>À partir d'avril · après</h5><p>Tri par règles : −60 % sur les demandes urgentes.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">DON-10 · données</span><h2>Petits multiples</h2>
+    <dl>
+      <dt>Intention</dt><dd>La même mesure sur 4 à 8 entités, un panneau par entité, <b>à la même échelle</b>. Le lecteur compare les profils sans lire d'axe.</dd>
+      <dt>Pas pour</dt><dd>3 entités ou moins (DON-02 à 3 séries) ; des entités mesurées sur des échelles différentes.</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : les entités, la mesure, l'unité et le pas de temps. <b>Titre</b> de <b>12 mots maximum</b>, qui nomme les entités du message. <b>4 à 8 panneaux</b> identiques, sur deux lignes au plus (<code>--cols</code>), <b>une seule échelle</b> (<code>--max</code> sur <code>.smult</code>). <b>12 périodes</b> au plus par panneau. Sur deux lignes, <code>.smult.dense</code> resserre les têtes. Nom de panneau de <b>3 mots maximum</b>, un chiffre de lecture au plus (<code>.sm-v</code>). <b>L'accent suit le titre</b> : les colonnes <code>.hi</code> des panneaux dont il parle, et leur chiffre de lecture (<code>.sm-p.hi</code>). Valeur au-dessus de chaque colonne. <b>Deux repères d'échelle</b> au plus (<code>.sm-gl</code>), chiffrés dans le premier panneau seulement.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : eyebrow, titre, tête de panneau, graphique.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Agences · Visites à refaire, en % des visites, par trimestre</div>
+        <div class="title">Dans les agences A et B, les visites à refaire passent <em>sous 10&nbsp;%</em> en 2026.</div>
+      </div>
+      <div class="zone">
+        <div class="smult" style="--max:25;--p:7;--cols:4">
+          <div class="sm-p hi">
+            <div class="sm-h"><span class="nm">Agence A</span><span class="sm-v">2026 : 8,2&nbsp;%</span></div>
+            <div class="sm-c">
+              <div class="sm-plot"><div class="sm-gl" style="--v:10"><span>10</span></div><div class="sm-gl" style="--v:20"><span>20</span></div>
+                <div class="sm-b" style="--v:17.3"><span>17,3</span></div><div class="sm-b" style="--v:16.1"><span>16,1</span></div><div class="sm-b" style="--v:14.8"><span>14,8</span></div><div class="sm-b" style="--v:15.6"><span>15,6</span></div><div class="sm-b hi" style="--v:9.2"><span>9,2</span></div><div class="sm-b hi" style="--v:8.4"><span>8,4</span></div><div class="sm-b hi" style="--v:7.0"><span>7,0</span></div></div>
+              <div class="sm-x">T1</div><div class="sm-x">T2</div><div class="sm-x">T3</div><div class="sm-x">T4</div><div class="sm-x">T1</div><div class="sm-x">T2</div><div class="sm-x">T3</div>
+              <div class="sm-gx" style="--c:1/5">2025</div><div class="sm-gx hi" style="--c:5/8">2026</div>
+            </div>
+          </div>
+          <div class="sm-p hi">
+            <div class="sm-h"><span class="nm">Agence B</span><span class="sm-v">2026 : 8,3&nbsp;%</span></div>
+            <div class="sm-c">
+              <div class="sm-plot"><div class="sm-gl" style="--v:10"></div><div class="sm-gl" style="--v:20"></div>
+                <div class="sm-b" style="--v:13.5"><span>13,5</span></div><div class="sm-b" style="--v:14.2"><span>14,2</span></div><div class="sm-b" style="--v:12.1"><span>12,1</span></div><div class="sm-b" style="--v:11.7"><span>11,7</span></div><div class="sm-b hi" style="--v:8.8"><span>8,8</span></div><div class="sm-b hi" style="--v:7.6"><span>7,6</span></div><div class="sm-b hi" style="--v:8.5"><span>8,5</span></div></div>
+              <div class="sm-x">T1</div><div class="sm-x">T2</div><div class="sm-x">T3</div><div class="sm-x">T4</div><div class="sm-x">T1</div><div class="sm-x">T2</div><div class="sm-x">T3</div>
+              <div class="sm-gx" style="--c:1/5">2025</div><div class="sm-gx hi" style="--c:5/8">2026</div>
+            </div>
+          </div>
+          <div class="sm-p">
+            <div class="sm-h"><span class="nm">Agence C</span><span class="sm-v">2026 : 15,4&nbsp;%</span></div>
+            <div class="sm-c">
+              <div class="sm-plot"><div class="sm-gl" style="--v:10"></div><div class="sm-gl" style="--v:20"></div>
+                <div class="sm-b" style="--v:14.6"><span>14,6</span></div><div class="sm-b" style="--v:15.9"><span>15,9</span></div><div class="sm-b" style="--v:13.3"><span>13,3</span></div><div class="sm-b" style="--v:17.2"><span>17,2</span></div><div class="sm-b" style="--v:15.0"><span>15,0</span></div><div class="sm-b" style="--v:16.7"><span>16,7</span></div><div class="sm-b" style="--v:14.5"><span>14,5</span></div></div>
+              <div class="sm-x">T1</div><div class="sm-x">T2</div><div class="sm-x">T3</div><div class="sm-x">T4</div><div class="sm-x">T1</div><div class="sm-x">T2</div><div class="sm-x">T3</div>
+              <div class="sm-gx" style="--c:1/5">2025</div><div class="sm-gx" style="--c:5/8">2026</div>
+            </div>
+          </div>
+          <div class="sm-p">
+            <div class="sm-h"><span class="nm">Agence D</span><span class="sm-v">2026 : 17,3&nbsp;%</span></div>
+            <div class="sm-c">
+              <div class="sm-plot"><div class="sm-gl" style="--v:10"></div><div class="sm-gl" style="--v:20"></div>
+                <div class="sm-b" style="--v:18.1"><span>18,1</span></div><div class="sm-b" style="--v:16.4"><span>16,4</span></div><div class="sm-b" style="--v:20.2"><span>20,2</span></div><div class="sm-b" style="--v:17.5"><span>17,5</span></div><div class="sm-b" style="--v:16.9"><span>16,9</span></div><div class="sm-b" style="--v:19.3"><span>19,3</span></div><div class="sm-b" style="--v:15.7"><span>15,7</span></div></div>
+              <div class="sm-x">T1</div><div class="sm-x">T2</div><div class="sm-x">T3</div><div class="sm-x">T4</div><div class="sm-x">T1</div><div class="sm-x">T2</div><div class="sm-x">T3</div>
+              <div class="sm-gx" style="--c:1/5">2025</div><div class="sm-gx" style="--c:5/8">2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">DON-11 · données</span><h2>Distribution</h2>
+    <dl>
+      <dt>Intention</dt><dd>L'étalement d'une mesure, quand la moyenne cache une traîne. Des repères sur l'axe placent la médiane, et la moyenne si elle sert le message, dans leur classe.</dd>
+      <dt>Pas pour</dt><dd>Un classement (DON-01) ; une évolution dans le temps (DON-02).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : ce que compte une barre, et l'unité des classes. <b>Titre</b> de <b>12 mots maximum</b>. Histogramme de <b>12 classes</b> au plus, <b>toutes de même largeur</b>, la dernière ouverte au besoin, dans l'ordre de la mesure, bornes sans chevauchement (« 15 à 29 », « 30 à 44 »). Effectif au-dessus de chaque barre, pas de quadrillage. <b>Une classe en accent</b> (<code>.h-b.hi</code>) : celle dont parle le titre, ou celle de la médiane. <b>Deux repères</b> au plus sous l'axe (<code>.h-m</code>), <b>médiane toujours marquée</b> : <code>--i</code> = colonne de la classe, <code>--f</code> = (valeur − borne basse) / largeur de la classe. Repère du titre en accent (<code>.h-m.hi</code>). Libellé à gauche du repère avec <code>.l</code>, obligatoire dans les deux dernières classes.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux</b> : eyebrow, titre, graphique, repères.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Pannes majeures · Nombre par délai de réparation, en jours</div>
+        <div class="title">Une panne majeure sur deux est réparée en <em>27 jours</em> ou moins.</div>
+      </div>
+      <div class="zone">
+        <div class="hist" style="--p:7;--max:72">
+          <div class="h-plot">
+            <div class="h-b" style="--v:41"><span>41</span></div>
+            <div class="h-b hi" style="--v:72"><span>72</span></div>
+            <div class="h-b" style="--v:38"><span>38</span></div>
+            <div class="h-b" style="--v:21"><span>21</span></div>
+            <div class="h-b" style="--v:12"><span>12</span></div>
+            <div class="h-b" style="--v:9"><span>9</span></div>
+            <div class="h-b" style="--v:7"><span>7</span></div>
+          </div>
+          <div class="h-x">moins de 15</div><div class="h-x">15 à 29</div><div class="h-x">30 à 44</div><div class="h-x">45 à 59</div><div class="h-x">60 à 74</div><div class="h-x">75 à 89</div><div class="h-x">90 et plus</div>
+          <div class="h-m hi l" style="--i:2;--f:.8"><span>Médiane : 27 jours</span></div>
+          <div class="h-m" style="--i:3;--f:.2"><span>Moyenne : 33 jours</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">ARG-04 · variante colonnes de liste</span><h2>Colonnes de liste</h2>
+    <dl>
+      <dt>Intention</dt><dd>Trois volets, chacun une liste courte d'éléments nommés, avec un sens commun (hausse, baisse) en pastille. Variante de fidélité, sans illustration.</dd>
+      <dt>Pas pour</dt><dd>Trois volets à illustrer (ARG-04) ; des éléments chiffrés (ARG-03).</dd>
+      <dt>Contrat</dt><dd>Trois cartes (<code>.lcol</code>). Tête : nom du volet en capitales et pastille de sens (<code>.dir.up</code>, <code>.dir.dn</code>). <b>2 à 4 éléments</b> : nom en gras, une ligne de 15 mots. Légende des pastilles en pied (<code>.legend</code>).</dd>
+      <dt>Densité</dt><dd>4 niveaux dans la carte, 3 sur la slide.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Hypothèses</div>
+        <div class="title">La V2 ajoute deux sites et <em>raccourcit la bascule</em>.</div>
+      </div>
+      <div class="zone stack">
+        <div class="lcols">
+          <div class="lcol"><div class="lh">Périmètre<span class="dir up">↑</span></div><div class="li"><b>Deux sites ajoutés</b><p>Les sites du Nord entrent dans le périmètre.</p></div><div class="li"><b>Astreinte reprise</b><p>Le prestataire assure l'astreinte de nuit.</p></div></div>
+          <div class="lcol"><div class="lh">Prix<span class="dir dn">↓</span></div><div class="li"><b>Taux revu</b><p>980 € par jour au lieu de 1 050 €.</p></div><div class="li"><b>Outillage offert</b><p>Inclus la première année.</p></div></div>
+          <div class="lcol"><div class="lh">Délais<span class="dir dn">↓</span></div><div class="li"><b>Bascule raccourcie</b><p>Dix semaines au lieu de douze.</p></div></div>
+        </div>
+        <div class="legend"><span><i class="dir dn">↓</i>baisse du coût</span><span><i class="dir up">↑</i>hausse du coût</span></div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">SYS-01 · processus et système</span><h2>Processus en étapes</h2>
+    <dl>
+      <dt>Intention</dt><dd>Montrer comment une chose fonctionne, étape par étape, à chaque fois. Les numéros sont reliés par un filet dégradé ; chaque étape a sa sortie ancrée en bas, et les sorties s'alignent.</dd>
+      <dt>Pas pour</dt><dd>Une séquence qui ne se produit qu'une fois (TPS-01) ; plusieurs acteurs (SYS-05).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>, en accent. <b>Titre</b> de <b>12 mots maximum</b> : ce que le processus garantit, ou où il casse. <b>3 à 6 étapes</b> (<code>steps n3</code> à <code>n6</code>). Par étape (<code>st</code>) : un verbe de <b>3 mots maximum</b> (<code>h4</code>), une phrase de <b>15 mots maximum</b>, une sortie de <b>5 mots maximum</b> (<code>out</code>, facultative, deux lignes au plus). <b>Une étape en accent</b> (<code>st hi</code>) si le titre en parle. Variante <code>steps top</code> : la sortie suit le verbe et le bloc reste groupé en haut, pour des phrases courtes (une porte, une condition) ; la sortie précède alors la phrase dans le HTML.</dd>
+      <dt>Densité</dt><dd><b>4 niveaux par étape</b> (numéro, verbe, phrase, sortie), <b>2 sur la slide</b>.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+  <div class="logo"></div>
+  <div class="page">
+    <div class="head wide">
+      <div class="kicker eyebrow">Les six étapes</div>
+      <div class="title">Chaque étape laisse un livrable, à commencer par la <em>fiche de la machine</em>.</div>
+    </div>
+    <div class="zone">
+      <div class="steps n6">
+        <div class="st"><div class="sn">1</div><h4>Cadrer</h4><p>Sites, machines, contacts et horaires sont confirmés avant la première visite.</p><div class="out">Convention de service</div></div>
+        <div class="st hi"><div class="sn">2</div><h4>Recenser</h4><p>Le technicien relève l'âge, l'état et l'historique de chaque machine.</p><div class="out">Fiches machine</div></div>
+        <div class="st"><div class="sn">3</div><h4>Prioriser</h4><p>Les machines dont l'arrêt bloque la production passent en premier.</p><div class="out">Liste des priorités</div></div>
+        <div class="st"><div class="sn">4</div><h4>Entretenir</h4><p>Les pièces d'usure sont remplacées hors des heures de production.</p><div class="out">Compte rendu de visite</div></div>
+        <div class="st"><div class="sn">5</div><h4>Mesurer</h4><p>Le nombre de pannes et le coût sont relevés par machine.</p><div class="out">Tableau de suivi</div></div>
+        <div class="st"><div class="sn">6</div><h4>Restituer</h4><p>Les remplacements à prévoir sont chiffrés pour l'année suivante.</p><div class="out">Rapport annuel et budget</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+  <div class="pnum" data-auto></div>
+</div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">SYS-05 · processus et système</span><h2>Couloirs</h2>
+    <dl>
+      <dt>Intention</dt><dd>Montrer qui passe la main à qui. Une ligne d'en-tête nomme les phases ; chaque acteur a son couloir sur une bande douce ; les flèches viennent du moteur de fils (<code>svg.wires</code>, chaque étape porte un <code>data-node</code>).</dd>
+      <dt>Pas pour</dt><dd>Un seul acteur (SYS-01) ; des responsabilités sans ordre (PER-03).</dd>
+      <dt>Contrat</dt><dd><b>Eyebrow</b> : le sujet, <b>2 à 5 mots</b>, en accent. <b>Titre</b> de <b>12 mots maximum</b>. <b>2 à 4 couloirs</b> (<code>lanes l2</code> à <code>l4</code>), <b>4 à 8 phases</b> en colonnes (<code>n4</code> à <code>n8</code>), <b>4 à 8 étapes</b> de <b>5 mots maximum</b>. Placement par classes : <code>r1</code> à <code>r4</code> (couloir), <code>c1</code> à <code>c8</code> (phase). Le temps va de gauche à droite. <b>Un passage de relais en accent</b> : l'étape qui reçoit (<code>ls hi</code>) et sa flèche (<code>main</code>).</dd>
+      <dt>Densité</dt><dd><b>3 niveaux</b> : eyebrow, titre, schéma. 4 avec une annotation.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+  <div class="logo"></div>
+  <div class="page">
+    <div class="head wide">
+      <div class="kicker eyebrow">Le dépannage</div>
+      <div class="title">L'accueil prépare la visite, le technicien <em>confirme</em> la panne.</div>
+    </div>
+    <div class="zone">
+      <div class="lanes n6 l2">
+        <div class="lh h1"><span class="n">01</span>Appel</div>
+        <div class="lh h2"><span class="n">02</span>Diagnostic</div>
+        <div class="lh h3"><span class="n">03</span>Pièces</div>
+        <div class="lh h4"><span class="n">04</span>Visite</div>
+        <div class="lh h5"><span class="n">05</span>Contrôle</div>
+        <div class="lh h6"><span class="n">06</span>Clôture</div>
+        <div class="lband r1"></div><div class="ll r1">Accueil</div>
+        <div class="lband r2"></div><div class="ll r2">Technicien</div>
+        <div class="ls r2 c1" data-node="s1">Enregistre la demande</div>
+        <div class="ls r1 c2" data-node="s2">Identifie la machine</div>
+        <div class="ls r1 c3" data-node="s3">Réserve les pièces</div>
+        <div class="ls r2 c4 hi" data-node="s4">Confirme la panne</div>
+        <div class="ls r2 c5" data-node="s5">Répare et teste</div>
+        <div class="ls r1 c5" data-node="s6">Vérifie le contrat</div>
+        <div class="ls r1 c6" data-node="s7">Envoie le compte rendu</div>
+        <div class="ls r2 c6" data-node="s8">Planifie le prochain entretien</div>
+        <svg class="wires" data-wires='[
+          {"a":["s1","top",0.5],"b":["s2","bottom",0.5]},
+          {"a":["s2","right",0.5],"b":["s3","left",0.5],"mode":"h"},
+          {"a":["s3","bottom",0.5],"b":["s4","top",0.5],"main":true},
+          {"a":["s4","right",0.5],"b":["s5","left",0.5],"mode":"h"},
+          {"a":["s5","top",0.5],"b":["s6","bottom",0.5]},
+          {"a":["s6","right",0.5],"b":["s7","left",0.5],"mode":"h"},
+          {"a":["s7","bottom",0.5],"b":["s8","top",0.5]}
+        ]'></svg>
+      </div>
+    </div>
+  </div>
+  <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+  <div class="pnum" data-auto></div>
+</div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">CMP-01 · variante matrice d'affectation</span><h2>Qui vend quoi</h2>
+    <dl>
+      <dt>Intention</dt><dd>Montrer qui porte quel produit, selon le type de compte : directions en colonnes, types de compte en lignes, produits en pastilles de couleur fixe (<code>.chip</code>).</dd>
+      <dt>Pas pour</dt><dd>Des personnes (PER-02) ; un choix entre options (CMP-03).</dd>
+      <dt>Contrat</dt><dd>2 ou 3 directions (<code>.dirh</code> : nom et portée), 2 à 4 types de compte (<code>.arow</code>, <code>--r</code>), cellules en pastilles seules. Une couleur par produit, la même dans tout le deck. Une ligne en accent (<code>.acell.hi</code>) si le titre en parle.</dd>
+      <dt>Densité</dt><dd>3 niveaux : eyebrow, titre, matrice.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Organisation commerciale</div>
+        <div class="title">Les collectivités reçoivent <em>une réponse commune</em> des deux directions.</div>
+      </div>
+      <div class="zone">
+        <div class="assign" style="--r:3">
+          <div></div><div class="dirh"><b>Direction Services</b><span>Agences</span></div><div class="dirh"><b>Direction Vente</b><span>Siège</span></div>
+          <div class="arow">Ateliers</div><div class="acell"><div class="chips"><span class="chip p2">Dépannage</span><span class="chip p3">Pièces</span></div></div><div class="acell"><div class="chips"><span class="chip p4">Machines</span></div></div>
+          <div class="arow">Usines</div><div class="acell"><div class="chips"><span class="chip p1">Contrats</span><span class="chip p2">Dépannage</span><span class="chip p3">Pièces</span></div></div><div class="acell"><div class="chips"><span class="chip p4">Machines</span></div></div>
+          <div class="arow">Collectivités<small>Sur appel d'offres</small></div><div class="acell hi"><div class="chips"><span class="chip cle">Réponse commune</span></div></div><div class="acell hi"><div class="chips"><span class="chip cle">Réponse commune</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">PER-02 · variante organigramme par agence</span><h2>Organigramme par agence</h2>
+    <dl>
+      <dt>Intention</dt><dd>La vue globale d'une équipe de vente : un bandeau par direction, une colonne par agence ou équipe, et pour chaque personne ses comptes.</dd>
+      <dt>Pas pour</dt><dd>Une chaîne hiérarchique (PER-02) ; plus de 30 personnes (annexe).</dd>
+      <dt>Contrat</dt><dd>Bandeaux <code>.orgb</code> sur les colonnes de leur direction ; colonnes <code>.agc</code> (<code>--n</code>), tête <code>.agh</code> avec l'effectif. Par personne (<code>.pp</code>) : nom ; comptes responsables en pastille accent (<code>.k</code>) ; comptes suivis en pastilles grises (<code>.acc</code>). Poste à pourvoir en pointillé (<code>.tbh</code>).</dd>
+      <dt>Densité</dt><dd>Dense par nature : slide de référence, lue plus que projetée.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Organisation commerciale</div>
+        <div class="title">Chaque compte clé a <em>un responsable</em>, en agence ou au siège.</div>
+      </div>
+      <div class="zone">
+        <div class="orgc" style="--n:3">
+          <div class="orgb" style="grid-column:1/3">Direction Services<span>Agences</span></div>
+          <div class="orgb">Direction Vente<span>Siège</span></div>
+          <div class="agc"><div class="agh">Agence Nord<span>2 pers.</span></div>
+            <div class="pp lead"><b>Personne A</b><span class="k"><i>RESP.</i>Compte 1</span><div class="acc"><span>Compte 4</span><span>Compte 5</span></div></div>
+            <div class="pp"><b>Personne B</b></div></div>
+          <div class="agc"><div class="agh">Agence Sud<span>2 pers.</span></div>
+            <div class="pp lead"><b>Personne C</b><span class="k"><i>RESP.</i>Compte 2</span></div>
+            <div class="pp tbh"><b>+1 recrutement</b></div></div>
+          <div class="agc"><div class="agh">Équipe du siège<span>2 pers.</span></div>
+            <div class="pp lead"><b>Personne D</b><span class="k"><i>RESP.</i>Compte 3</span><div class="acc"><span>Compte 6</span></div></div>
+            <div class="pp"><b>Personne E</b></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">SYS-06 · variante grille de comptes</span><h2>Grille de comptes</h2>
+    <dl>
+      <dt>Intention</dt><dd>Les comptes qui ont un responsable attitré, d'un coup d'œil : un bloc par compte, le responsable et le statut.</dd>
+      <dt>Pas pour</dt><dd>Un mur de logos (liste noire N3) ; plus de 16 comptes.</dd>
+      <dt>Contrat</dt><dd>6 à 16 blocs (<code>.kt</code>, <code>--c</code> colonnes). Par bloc : compte en capitales, responsable, statut en pastille (<code>i.ok</code> si confirmé). Bloc en pointillé pour un responsable à nommer (<code>.wip</code>).</dd>
+      <dt>Densité</dt><dd>3 niveaux : eyebrow, titre, grille.</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page">
+      <div class="head wide">
+        <div class="kicker eyebrow">Comptes clés</div>
+        <div class="title">Sept comptes clés sur huit ont <em>un responsable</em>.</div>
+      </div>
+      <div class="zone">
+        <div class="comptes" style="--c:4">
+          <div class="kt"><b>Compte 1</b><span>Personne A</span><i class="ok">Confirmé</i></div>
+          <div class="kt"><b>Compte 2</b><span>Personne C</span><i class="ok">Confirmé</i></div>
+          <div class="kt"><b>Compte 3</b><span>Personne D</span><i>Équipement</i></div>
+          <div class="kt"><b>Compte 4</b><span>Personne A</span><i>Entretien</i></div>
+          <div class="kt"><b>Compte 5</b><span>Personne B</span><i>Entretien</i></div>
+          <div class="kt"><b>Compte 6</b><span>Personne D</span><i>Équipement</i></div>
+          <div class="kt"><b>Compte 7</b><span>Personne E</span><i>Équipement</i></div>
+          <div class="kt wip"><b>Compte 8</b><span>À nommer</span><i>En cours</i></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<div class="tpl">
+  <div class="meta"><span class="id">PER-02 · variante arbre d'unités</span><h2>Arbre d'unités d'un annuaire</h2>
+    <dl>
+      <dt>Intention</dt><dd>Redessiner une capture d'annuaire d'entreprise (unité, ancêtres, unités rattachées, responsables) en vrai organigramme, lisible et net.</dd>
+      <dt>Pas pour</dt><dd>Un organigramme de personnes (PER-02) ; plus de 16 unités rattachées (deux slides).</dd>
+      <dt>Contrat</dt><dd>Chemin (<code>.ut-path</code>) de 1 à 3 unités, l'unité courante en accent (<code>.uc.on</code>). Unités rattachées (<code>.ut-kids</code>, <code>--c</code> 2 à 4 colonnes), <b>16 au plus</b>. Par carte : marqueur de type (<code>.mk.metier</code>, <code>.pole</code>, <code>.autre</code>), nom tel qu'affiché (troncature comprise), code, responsable. Légende des marqueurs (<code>.ut-legend</code>). Variante : membres d'une unité (<code>.ut-people</code>).</dd>
+      <dt>Densité</dt><dd>Slide de référence : 3 niveaux (titre, chemin, unités).</dd>
+    </dl>
+  </div>
+  <div class="frame"><div class="slide">
+    <div class="logo"></div>
+    <div class="page tall">
+      <div class="head wide"><div class="kicker eyebrow">Annuaire · Unités rattachées</div><div class="title">La direction des opérations compte <em>quatre unités</em>.</div></div>
+      <div class="zone tight">
+        <div class="ut">
+          <div class="ut-path"><div class="uc on"><div class="un"><i class="mk metier"></i><span>DIRECTION DES OPÉRATIONS</span></div><div class="ucode">10000001</div><div class="ur">Responsable d'unité<b>Personne A</b></div></div></div>
+          <div class="ut-kids">
+            <div class="uc"><div class="un"><i class="mk autre"></i><span>Production</span></div><div class="ucode">10000002</div><div class="ur">Responsable d'unité<b>Personne B</b></div></div>
+            <div class="uc"><div class="un"><i class="mk autre"></i><span>Infrastructure</span></div><div class="ucode">10000003</div><div class="ur">Responsable d'unité<b>Personne C</b></div></div>
+            <div class="uc"><div class="un"><i class="mk pole"></i><span>Sécurité</span></div><div class="ucode">10000004</div><div class="ur">Responsable d'unité<b>Personne D</b></div></div>
+            <div class="uc"><div class="un"><i class="mk autre"></i><span>Support</span></div><div class="ucode">10000005</div><div class="ur">Responsable d'unité<b>Personne E</b></div></div>
+          </div>
+          <div class="ut-legend"><span><i class="mk metier"></i>Métiers</span><span><i class="mk pole"></i>Pôles</span><span><i class="mk autre"></i>Autres</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">EXEMPLE · DONNÉES FICTIVES</div>
+    <div class="pnum" data-auto></div>
+  </div></div>
+</div>
+
+<script src="slides.js"></script>
+</body>
+</html>

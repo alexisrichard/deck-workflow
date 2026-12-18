@@ -1,0 +1,12 @@
+# documents reçus et relevé : peuvent être confidentiels
+marque/sources/*
+marque/releve/*
+!marque/sources/.gitkeep
+!marque/releve/.gitkeep
+
+# rendus, à refaire avec outils/rendre_deck.py
+rendus/
+
+__pycache__/
+.DS_Store
+.claude/settings.local.json

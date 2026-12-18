@@ -1,0 +1,18 @@
+/* Cadre des slides, associé à slides.js. Ne pas modifier deck par deck.
+   Le dessin est dans slides.css. Ce fichier encadre, met à l'échelle et imprime. */
+*{margin:0;padding:0;box-sizing:border-box}
+.frame{width:100%;aspect-ratio:16/10;overflow:hidden;position:relative;background:#fff;
+  border-radius:8px;box-shadow:0 18px 50px rgba(10,15,31,0.13)}
+.frame .slide{width:1680px;height:1050px;position:absolute;top:0;left:0;transform-origin:top left;overflow:hidden}
+html[data-render] body{background:#fff!important;padding:0!important;margin:0!important}
+html[data-render] .tpl, html[data-render] .deck{max-width:none!important;margin:0!important;padding:0!important}
+html[data-render] .frame{width:1680px;height:1050px;aspect-ratio:auto;border-radius:0;box-shadow:none}
+html[data-render] .frame .slide{transform:none!important}
+@media print{
+  @page{size:1680px 1050px;margin:0}
+  body{background:#fff!important;padding:0!important;margin:0!important}
+  .lbl,.meta,.doc{display:none!important}
+  .tpl,.deck{max-width:none!important;margin:0!important;padding:0!important}
+  .frame{width:1680px;height:1050px;aspect-ratio:auto;border-radius:0;box-shadow:none;page-break-after:always;break-after:page}
+  .frame .slide{position:relative;transform:none!important}
+}

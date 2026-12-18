@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Charte graphique · VOTRE SOCIÉTÉ</title>
+<link rel="stylesheet" href="../systeme/jetons.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--corps);background:var(--fond);font-size:17px;line-height:1.55;padding:72px 24px 120px}
+main{max-width:1080px;margin:0 auto}
+h1{font-size:48px;line-height:1.1;letter-spacing:-.025em;color:var(--encre);font-weight:var(--gras-titre);margin-top:40px}
+h2{font-size:28px;letter-spacing:-.02em;color:var(--encre);font-weight:var(--gras-titre);margin:72px 0 24px;padding-top:20px;border-top:2px solid var(--encre)}
+p{max-width:70ch} code{font-family:var(--mono);font-size:14px} b{color:var(--encre)} small{color:var(--discret);font-size:13px}
+.statut{margin-top:14px;color:var(--accent);font-weight:600}
+.logos,.formes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:16px}
+.lg{border:1px solid var(--filet);border-radius:var(--rayon);padding:48px;display:flex;align-items:center;justify-content:center}
+.lg img{height:48px;max-width:100%} .lg.fonce{background:var(--encre)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:28px 24px}
+.nu .ap{height:84px;border-radius:var(--rayon-s);border:1px solid var(--filet);margin-bottom:10px}
+.nu b,.nu code{margin-right:10px} .nu p{font-size:14.5px;line-height:1.4;margin:4px 0}
+.rampe{display:flex;height:64px;border-radius:var(--rayon-s);overflow:hidden;margin:32px 0 8px} .rampe i{flex:1}
+table{width:100%;border-collapse:collapse;margin-top:12px} td,th{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--filet);font-variant-numeric:tabular-nums}
+th{color:var(--encre);border-bottom:2px solid var(--encre)} tr.limite td:last-child{color:var(--attention);font-weight:600} tr.illisible td:last-child{color:var(--alerte);font-weight:700}
+.sp{color:var(--encre);letter-spacing:-.025em;line-height:1.1;font-weight:var(--gras-titre)}
+.ech{display:grid;grid-template-columns:150px 1fr;gap:18px 24px;align-items:baseline} .ech small{font-size:14px}
+.ill{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px;margin-top:20px} .ill img{width:100%;height:170px;object-fit:contain;background:var(--fond-2);border-radius:var(--rayon);padding:18px}
+ul{margin:10px 0 0 20px}
+.ex{border-radius:var(--rayon);border:1px solid var(--filet);padding:28px} .ex.petit{border-radius:var(--rayon-s)}
+@media(max-width:640px){.logos,.formes,.ech{grid-template-columns:1fr}h1{font-size:36px}}
+@media print{h2{break-after:avoid}.nu,.lg{break-inside:avoid}}
+</style></head><body><main>
+<img src="../systeme/assets/logo.svg" alt="VOTRE SOCIÉTÉ" style="height:40px;max-width:320px">
+<h1>Charte graphique des présentations</h1>
+<p class="statut">À valider</p>
+<p>charte générique, à remplacer (skill « charte »)</p>
+
+<h2>Nom et logo</h2>
+<div class="logos"><div class="lg"><img src="../systeme/assets/logo.svg" alt="logo principal"></div><div class="lg fonce"><img src="../systeme/assets/logo-blanc.svg" alt="logo blanc"></div></div>
+<p>Logo en haut à gauche de chaque slide, jamais déformé ni recoloré.</p><p>Le nom s&#x27;écrit toujours de la même façon : préciser ici la casse exacte.</p><small>Source : gabarit générique</small>
+
+<h2>Couleurs</h2>
+<div class="grille"><div class="nu"><div class="ap" style="background:#17212B"></div><b>encre</b><code>#17212B</code><p>Titres, chiffres, filet de tableau</p><small>Source : gabarit générique</small></div><div class="nu"><div class="ap" style="background:#47505A"></div><b>corps</b><code>#47505A</code><p>Texte courant</p><small>Source : gabarit générique</small></div><div class="nu"><div class="ap" style="background:#616B76"></div><b>discret</b><code>#616B76</code><p>Texte secondaire</p><small>Source : gabarit générique</small></div><div class="nu"><div class="ap" style="background:#87919B"></div><b>pale</b><code>#87919B</code><p>Pied de page, numéro, overline</p><small>Source : gabarit générique</small></div><div class="nu"><div class="ap" style="background:#FFFFFF"></div><b>fond</b><code>#FFFFFF</code><p>Fond par défaut</p><small>Source : gabarit générique</small></div><div class="nu"><div class="ap" style="background:#F5F6F8"></div><b>fond-2</b><code>#F5F6F8</code><p>Panneaux, slides de rupture</p><small>Source : gabarit générique</small></div><div class="nu"><div class="ap" style="background:#E1E5EA"></div><b>filet</b><code>#E1E5EA</code><p>Filets, bordures, barres en retrait</p><small>Source : gabarit générique</small></div><div class="nu"><div class="ap" style="background:#C5CCD4"></div><b>filet-2</b><code>#C5CCD4</code><p>Filets soutenus, séries secondaires</p><small>Source : gabarit générique</small></div><div class="nu"><div class="ap" style="background:#0F5E8C"></div><b>accent</b><code>#0F5E8C</code><p>L&#x27;accent : un mot par titre, le surtitre, la barre qui compte</p><small>Source : gabarit générique</small></div><div class="nu"><div class="ap" style="background:#9DBBD0"></div><b>accent-doux</b><code>#9DBBD0</code><p>Deuxième série d&#x27;un graphique</p><small>Source : gabarit générique</small></div><div class="nu"><div class="ap" style="background:#9E6210"></div><b>accent-2</b><code>#9E6210</code><p>Deuxième catégorie</p><small>Source : gabarit générique</small></div><div class="nu"><div class="ap" style="background:#3B7766"></div><b>accent-3</b><code>#3B7766</code><p>Troisième catégorie</p><small>Source : gabarit générique</small></div><div class="nu"><div class="ap" style="background:#B93026"></div><b>alerte</b><code>#B93026</code><p>Critique seulement</p><small>Source : gabarit générique</small></div><div class="nu"><div class="ap" style="background:#9E6210"></div><b>attention</b><code>#9E6210</code><p>À surveiller</p><small>Source : gabarit générique</small></div><div class="nu"><div class="ap" style="background:#2C7548"></div><b>ok</b><code>#2C7548</code><p>Conforme, baisse favorable</p><small>Source : gabarit générique</small></div></div>
+<div class="rampe"><i style="background:#0B3C5D"></i><i style="background:#164A6D"></i><i style="background:#21597D"></i><i style="background:#2C678C"></i><i style="background:#36759C"></i><i style="background:#4184AC"></i><i style="background:#4C92BC"></i></div>
+<p>La rampe numérote les éléments ordonnés : parties, étapes, années. Sept pas : <code>#0B3C5D #164A6D #21597D #2C678C #36759C #4184AC #4C92BC</code></p>
+
+<h2>Lisibilité</h2>
+<table><tr><th>Paire</th><th>Usage</th><th>Contraste</th><th>Conseillé</th><th>Verdict</th></tr><tr class="ok"><td>encre sur fond</td><td>titres</td><td>16.3</td><td>7</td><td>ok</td></tr><tr class="ok"><td>corps sur fond</td><td>texte courant</td><td>8.2</td><td>4.5</td><td>ok</td></tr><tr class="ok"><td>corps sur fond-2</td><td>texte sur panneau</td><td>7.6</td><td>4.5</td><td>ok</td></tr><tr class="ok"><td>discret sur fond</td><td>texte secondaire</td><td>5.4</td><td>4.5</td><td>ok</td></tr><tr class="ok"><td>pale sur fond</td><td>pied de page</td><td>3.2</td><td>3</td><td>ok</td></tr><tr class="ok"><td>alerte sur fond</td><td>alerte</td><td>6.0</td><td>4.5</td><td>ok</td></tr><tr class="ok"><td>ok sur fond</td><td>conforme</td><td>5.6</td><td>4.5</td><td>ok</td></tr><tr class="ok"><td>r1 sur fond</td><td>grands numéros de la rampe</td><td>11.5</td><td>3</td><td>ok</td></tr><tr class="ok"><td>r4 sur fond</td><td>grands numéros de la rampe</td><td>6.1</td><td>3</td><td>ok</td></tr><tr class="ok"><td>r7 sur fond</td><td>grands numéros de la rampe</td><td>3.4</td><td>3</td><td>ok</td></tr><tr class="ok"><td>accent en texte et en traits</td><td>surtitre, mot du titre</td><td>7.0</td><td>4.5</td><td>ok</td></tr><tr class="ok"><td>texte posé sur accent</td><td>pastilles, boutons</td><td>7.0</td><td>4.5</td><td>ok</td></tr><tr class="ok"><td>accent-2 en texte et en traits</td><td>icônes, filets</td><td>5.0</td><td>3</td><td>ok</td></tr><tr class="ok"><td>texte posé sur accent-2</td><td>pastilles, boutons</td><td>5.0</td><td>4.5</td><td>ok</td></tr><tr class="ok"><td>accent-3 en texte et en traits</td><td>icônes, filets</td><td>5.2</td><td>3</td><td>ok</td></tr><tr class="ok"><td>texte posé sur accent-3</td><td>pastilles, boutons</td><td>5.2</td><td>4.5</td><td>ok</td></tr></table>
+
+<h2>Typographie</h2>
+<div class="ech">
+<small>Titre de couverture, 84 px</small><div class="sp" style="font-size:64px">Arial</div>
+<small>Titre de slide, 52 px</small><div class="sp" style="font-size:40px">Un titre qui porte <span style="color:var(--accent)">la conclusion</span></div>
+<small>Accroche, 26 px</small><div style="font-size:26px;color:var(--encre);font-weight:500">Une phrase qui précise le titre.</div>
+<small>Corps, 20 px</small><div style="font-size:20px">Le texte courant, court, dans la couleur « corps ».</div>
+<small>Mono, 13 px</small><div style="font-family:var(--mono);font-size:13px;letter-spacing:.14em">PIED DE PAGE · 01</div>
+</div>
+<p style="margin-top:20px"><small>Texte : Arial, gabarit générique. Mono : Menlo, gabarit générique.</small></p>
+
+<h2>Formes</h2>
+<div class="formes"><div class="ex"><b>Carte</b><br>Rayon 14 px</div><div class="ex petit"><b>Petit bloc</b><br>Rayon 8 px</div></div>
+<div style="height:4px;border-radius:2px;background:var(--degrade)"></div><p style="margin-top:8px"><small>Filet de signature</small></p>
+
+<h2>Images</h2>
+<p>Illustrations au trait, géométriques, fond transparent, deux couleurs de la charte.</p><div class="ill"><img src="../systeme/assets/illustrations/acces.svg" alt="acces"><img src="../systeme/assets/illustrations/accueil.svg" alt="accueil"><img src="../systeme/assets/illustrations/constat.svg" alt="constat"><img src="../systeme/assets/illustrations/couverture.svg" alt="couverture"><img src="../systeme/assets/illustrations/lien.svg" alt="lien"><img src="../systeme/assets/illustrations/regles.svg" alt="regles"><img src="../systeme/assets/illustrations/signal.svg" alt="signal"></div><p style="margin-top:20px"><b>À ne pas utiliser</b></p><ul><li>photo d&#x27;ambiance</li><li>mur de logos</li><li>texte dans l&#x27;image</li></ul>
+
+<h2>Voix</h2>
+<p>Simple et factuel. Phrases courtes, vocabulaire du métier.</p><p>Langue : fr. Titres : un message complet par titre.</p>
+<p style="margin-top:12px"><b>À éviter</b></p><ul><li>superlatifs</li><li>expressions anglaises quand un terme français existe</li><li>tiret cadratin</li></ul>
+
+<h2>Sources du relevé</h2>
+<table><tr><th>Source</th><th>Type</th><th>Ce qu'elle a apporté</th></tr><tr><td colspan="3">Aucune source : charte générique.</td></tr></table>
+</main></body></html>
